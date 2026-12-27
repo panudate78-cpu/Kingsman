@@ -1,6 +1,6 @@
 # Kingsman Landscaping — robots.txt
-# EDIT BEFORE PUBLICATION: replace the placeholder domain below with the confirmed live domain.
+# Production domain confirmed by the owner.
 User-agent: *
 Allow: /
 
-Sitemap: https://your-confirmed-domain.co.uk/sitemap.xml
+Sitemap: https://kingsmanlandscaping.co.uk/sitemap.xml

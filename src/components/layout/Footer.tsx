@@ -14,7 +14,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-line bg-ivory text-ink" aria-label="Site footer">
+    <footer className="border-t-4 border-clay bg-ivory text-ink" aria-label="Site footer">
       <div className="container-site py-16 sm:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand */}

@@ -15,12 +15,12 @@ export function ProjectCard({
   );
 
   return (
-    <article className="group flex h-full flex-col rounded-sm border border-line bg-white p-2.5 transition-all duration-300 hover:border-sage">
+    <article className="group flex h-full flex-col rounded-sm border border-sage/50 bg-white p-2.5 transition-all duration-300 hover:border-clay hover:shadow-[0_18px_38px_-26px_rgba(18,61,44,0.35)]">
       <button
         type="button"
         onClick={() => onOpen(project)}
         className="relative block w-full cursor-pointer overflow-hidden rounded-sm text-left focus:outline-none"
-        aria-label={`Open gallery for ${project.title} (illustrative placeholder)`}
+        aria-label={`Open gallery for ${project.title} (demo project)`}
       >
         <div className="overflow-hidden rounded-sm">
           <div className="transition-transform duration-700 ease-out group-hover:scale-[1.035]">
@@ -59,7 +59,7 @@ export function ProjectCard({
 
         <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs">
           <span className="rounded-sm border border-sage/45 bg-ivory/80 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-botanical">
-            {project.isPlaceholder ? 'Illustrative placeholder' : 'Completed project'}
+            {project.isPlaceholder ? 'Demo project' : 'Completed project'}
           </span>
           <button
             type="button"

@@ -17,7 +17,7 @@ export function CtaSection({
   buttonTo = '/contact',
 }: CtaSectionProps) {
   return (
-    <section className="on-botanical relative overflow-hidden bg-botanical py-20 sm:py-24" aria-labelledby="cta-heading">
+    <section className="on-botanical relative overflow-hidden border-t-4 border-clay bg-forest py-20 sm:py-24" aria-labelledby="cta-heading">
       {/* Subtle botanical line work */}
       <svg
         className="pointer-events-none absolute -left-12 -bottom-16 h-[380px] w-[380px] text-[#FAFAF7] opacity-[0.09]"
@@ -42,7 +42,7 @@ export function CtaSection({
       </svg>
 
       <div className="container-site relative z-10 flex flex-col items-center text-center">
-        <CrownMark className="text-[#A7B8A4]" size={34} />
+        <CrownMark className="text-gold" size={34} />
         <h2 id="cta-heading" className="mt-5 max-w-3xl font-serif text-4xl leading-[1.08] text-[#FAFAF7] sm:text-5xl lg:text-[3.6rem]">
           {heading}
         </h2>

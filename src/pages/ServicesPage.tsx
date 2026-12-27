@@ -126,7 +126,7 @@ export function ServicesPage() {
         >
           <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className={`lg:col-span-6 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-              <SiteImage imageKey={service.imageKey} badgeText="Service photo placeholder" />
+              <SiteImage imageKey={service.imageKey} badgeText="Demo service photography" />
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B625B]">
                 <span>
                   Listed on Yell as:{' '}

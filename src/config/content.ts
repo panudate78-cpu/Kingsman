@@ -14,7 +14,7 @@ export const homeContent = {
       'Professional landscaping and garden transformations in Kingston, Surrey and surrounding areas.',
     primaryCta: 'Request a Free Quote',
     secondaryCta: 'Explore Our Work',
-    plateCaption: 'Plate 01 — Garden project photograph to be supplied by Kingsman Landscaping',
+    plateCaption: 'Demo garden photography · replace in src/config/images.ts',
     quoteNote: 'Free quote with no obligation',
     quoteSourceNote: 'Offer stated on Kingsman Landscaping’s Bark and Yell listings',
   },
@@ -38,7 +38,7 @@ export const homeContent = {
     heading: 'Our Work Speaks for Itself',
     subheading: 'Explore our landscaping projects and see how we transform outdoor spaces.',
     honestyNote:
-      'Portfolio preview — the six plates and before/after pairs below are labelled placeholders for layout purposes only and do not depict completed Kingsman Landscaping projects.',
+      'Demo photography is AI-generated to showcase the design and is not a record of completed Kingsman Landscaping work. Replace it with your own project photos in src/config/images.ts; demo before/after pairs are included for projects 01–05.',
   },
   whyChoose: {
     eyebrow: 'Our Approach',

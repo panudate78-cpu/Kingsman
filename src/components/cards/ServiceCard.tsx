@@ -19,7 +19,7 @@ export { iconMap as serviceIconMap };
 export function ServiceCard({ service }: { service: ServiceItem }) {
   const Icon = iconMap[service.icon] || Layers;
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-line bg-white transition-all duration-300 hover:border-sage hover:shadow-[0_14px_32px_-24px_rgba(36,40,36,0.22)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-sage/50 bg-white transition-all duration-300 hover:border-clay hover:shadow-[0_18px_38px_-24px_rgba(18,61,44,0.35)]">
       <Link
         to={`/services/${service.slug}`}
         className="block focus:outline-none"
@@ -34,10 +34,10 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
 
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ivory text-botanical">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-clay/10 text-clay">
             <Icon className="h-4 w-4 shrink-0" strokeWidth={1.4} aria-hidden="true" />
           </span>
-          <span className="rounded-sm border border-sage/45 bg-ivory/70 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-[#4E554E]">
+          <span className="rounded-sm border border-sage/50 bg-ivory px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-forest">
             On Yell
           </span>
         </div>

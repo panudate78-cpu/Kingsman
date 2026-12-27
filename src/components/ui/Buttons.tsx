@@ -10,11 +10,11 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-botanical text-[#FAFAF7] border border-botanical hover:bg-[#2D473A] hover:border-[#2D473A] hover:-translate-y-[1px] shadow-[0_1px_2px_rgba(36,40,36,0.06)]',
+    'bg-botanical text-paper border border-botanical hover:bg-forest hover:border-forest hover:-translate-y-[1px] shadow-[0_8px_20px_-14px_rgba(18,61,44,0.65)]',
   outline:
-    'bg-transparent text-ink border border-[#C9CEC6] hover:border-botanical hover:bg-ivory/80 hover:text-botanical',
+    'bg-transparent text-forest border border-sage/70 hover:border-botanical hover:bg-ivory hover:text-botanical',
   light:
-    'bg-[#FAFAF7] text-ink border border-[#FAFAF7] hover:bg-[#F3F2EC] hover:-translate-y-[1px]',
+    'bg-paper text-forest border border-paper hover:bg-ivory hover:-translate-y-[1px]',
   'ghost-light':
     'bg-transparent text-[#FAFAF7] border border-[#FAFAF7]/40 hover:bg-[#FAFAF7]/10 hover:border-[#FAFAF7]/70',
 };

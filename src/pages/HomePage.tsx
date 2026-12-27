@@ -62,7 +62,7 @@ export function HomePage() {
       <SEO title={pageMeta.home.title} description={pageMeta.home.description} path={pageMeta.home.path} />
 
       {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-paper pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-14">
+      <section className="relative overflow-hidden bg-gradient-to-br from-paper via-paper to-ivory pb-20 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-14">
         <HeroMotes />
         <div className="container-site relative z-10">
           {/* Spec meta strip */}
@@ -91,7 +91,7 @@ export function HomePage() {
                   </span>
                 </span>
                 <span className="block overflow-hidden pb-1" aria-hidden="true">
-                  <span className="block font-normal italic anim-fade-up" style={{ animationDelay: '240ms' }}>
+                  <span className="block font-normal italic text-clay anim-fade-up" style={{ animationDelay: '240ms' }}>
                     {hero.headlineLine2}
                   </span>
                 </span>
@@ -111,7 +111,7 @@ export function HomePage() {
                     <path d="M16 32 C24 28 27 22 25 17 C20 19 17 24 16 32 Z" fill="#A7B8A4" fillOpacity="0.55" stroke="#385747" strokeWidth="1" />
                   </svg>
                 </div>
-                <div className="h-px flex-1 bg-sage/70 anim-rule-draw" aria-hidden="true" />
+                <div className="h-px flex-1 bg-clay/60 anim-rule-draw" aria-hidden="true" />
                 <div className="sprig-sway-right hidden origin-bottom sm:block">
                   <svg width="34" height="64" viewBox="0 0 34 64" fill="none" aria-hidden="true" style={{ transform: 'scaleX(-1)' }}>
                     <path d="M17 62 C17 40 14 24 19 4" stroke="#385747" strokeWidth="1.4" strokeLinecap="round" />
@@ -156,13 +156,13 @@ export function HomePage() {
             <div className="relative lg:col-span-6">
               <div className="relative mx-auto max-w-xl lg:max-w-none">
                 {/* Offset botanical frame */}
-                <div className="pointer-events-none absolute -inset-3 rounded-sm border border-sage/50 sm:-inset-4" aria-hidden="true" />
+                <div className="pointer-events-none absolute -inset-3 rounded-sm border border-clay/50 sm:-inset-4" aria-hidden="true" />
 
                 <SiteImage
                   imageKey="heroMain"
                   priority
                   labelMode="full"
-                  badgeText="Placeholder · 4:3"
+                  badgeText="Demo photography · 4:3"
                   className="shadow-[0_26px_50px_-38px_rgba(36,40,36,0.35)]"
                 />
 
@@ -210,9 +210,9 @@ export function HomePage() {
             </h2>
 
             <div className="mt-9 relative">
-              <SiteImage imageKey="introWork" badgeText="Photograph placeholder" />
+              <SiteImage imageKey="introWork" badgeText="Demo work photography" />
               <p className="mt-3 text-xs text-[#5B625B]">
-                Upload a photograph of landscaping work in progress or a completed garden.
+                Demo photo — replace with your own work in progress or completed garden photograph.
               </p>
             </div>
 

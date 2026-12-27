@@ -69,7 +69,7 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper px-5 py-4 sm:px-7">
           <div className="min-w-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-botanical">
-              Project {project.number} · {project.isPlaceholder ? 'Illustrative placeholder — not a completed project' : 'Completed project'}
+              Project {project.number} · {project.isPlaceholder ? 'Demo project — replace with your own photography' : 'Completed project'}
             </p>
             <h2 id="lightbox-title" className="mt-1 font-serif text-2xl text-ink sm:text-3xl">
               {project.title}
@@ -186,7 +186,7 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
               <p className="mt-2 text-sm leading-relaxed text-[#4E554E]">{project.summary}</p>
               {project.isPlaceholder && (
                 <p className="mt-2 text-xs leading-relaxed text-[#5B625B]">
-                  These entries demonstrate the gallery layout only. Replace the image slots in{' '}
+                  These are AI-generated demo photographs for layout showcase only. Replace the image slots in{' '}
                   <code className="rounded bg-ivory px-1 py-0.5 text-[11px] text-botanical">src/config/images.ts</code> and project
                   details in <code className="rounded bg-ivory px-1 py-0.5 text-[11px] text-botanical">src/config/projects.ts</code>.
                 </p>

@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #FAFAF7;
-  --color-ivory: #F3F2EC;
-  --color-ink: #242824;
-  --color-botanical: #385747;
-  --color-sage: #A7B8A4;
-  --color-line: #E5E7E2;
+  /* Rich garden palette: deep forest, fresh moss and a warm terracotta accent. */
+  --color-paper: #FBFAF5;
+  --color-ivory: #F0EFE4;
+  --color-ink: #1F2A22;
+  --color-botanical: #1F5B3F;
+  --color-forest: #123D2C;
+  --color-moss: #6F8F68;
+  --color-sage: #A9C0A4;
+  --color-clay: #C87550;
+  --color-gold: #D6A85F;
+  --color-line: #DCE3D7;
 
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -14,8 +19,8 @@
 
 @layer base {
   html {
-    background-color: #FAFAF7;
-    color: #242824;
+    background-color: #FBFAF5;
+    color: #1F2A22;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -23,8 +28,8 @@
   }
 
   body {
-    background-color: #FAFAF7;
-    color: #242824;
+    background-color: #FBFAF5;
+    color: #1F2A22;
     overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -37,18 +42,18 @@
   }
 
   ::selection {
-    background-color: #A7B8A4;
-    color: #242824;
+    background-color: #D6A85F;
+    color: #123D2C;
   }
 
   :focus-visible {
-    outline: 2px solid #385747;
+    outline: 2px solid #1F5B3F;
     outline-offset: 3px;
   }
 
   .on-botanical :focus-visible,
   .on-botanical:focus-visible {
-    outline-color: #FAFAF7;
+    outline-color: #FBFAF5;
   }
 }
 

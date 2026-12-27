@@ -43,7 +43,7 @@ export function ProjectsPage() {
             <div className="flex items-start gap-3.5">
               <Info className="mt-0.5 h-5 w-5 shrink-0 text-botanical" strokeWidth={1.6} aria-hidden="true" />
               <div>
-                <p className="text-sm font-semibold text-ink">Portfolio ready for real project photographs</p>
+                <p className="text-sm font-semibold text-ink">Demo gallery — ready for your real project photographs</p>
                 <p className="mt-2 text-sm leading-relaxed text-[#3F473F]">{homeContent.projects.honestyNote}</p>
                 <p className="mt-2 text-xs leading-relaxed text-[#5B625B]">
                   Filters are limited to categories supported by Kingsman Landscaping’s confirmed Yell services (Gardens / hard landscaping,
@@ -77,7 +77,7 @@ export function ProjectsPage() {
               })}
             </div>
             <p className="text-xs text-[#5B625B]" aria-live="polite">
-              Showing {filtered.length} of {projects.length} placeholder project layouts
+              Showing {filtered.length} of {projects.length} demo project layouts
             </p>
           </div>
 
@@ -97,7 +97,7 @@ export function ProjectsPage() {
 
           {filtered.length === 0 && (
             <div className="mt-8 rounded-sm border border-line bg-white p-10 text-center">
-              <p className="font-serif text-2xl text-ink">No placeholder layouts in this category yet</p>
+              <p className="font-serif text-2xl text-ink">No demo layouts in this category yet</p>
               <p className="mt-2 text-sm text-[#5B625B]">Choose another filter above, or add projects in src/config/projects.ts.</p>
             </div>
           )}
@@ -118,8 +118,8 @@ export function ProjectsPage() {
                 Before & After Transformations
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#3F473F] sm:text-base">
-                Built to hold genuine before-and-after photographs taken from the same viewpoint. Until then, two clearly
-                labelled placeholders show how the comparison works.
+                Built to hold genuine before-and-after photographs taken from the same viewpoint. The galleries and the first
+                five comparisons use clearly labelled demo photography; replace them with your own matched pairs.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2" aria-label="Choose a project to compare">
