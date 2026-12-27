@@ -120,8 +120,12 @@ Sources used:
    until you add a matched pair. Filters show only
    `All Projects, Gardens, Patios, Driveways, Other` because `fencing.confirmed` is `false` in `src/config/projects.ts`
    (fencing is not in the Yell services list). Set `confirmed: true` and add a fencing service only once confirmed.
-7. **Domain & XML sitemap / robots.txt:** `siteConfig.siteUrl` is `''` until a domain is confirmed (runtime canonical tags then use `window.location.origin`).
-   Update `https://your-confirmed-domain.co.uk` in `public/sitemap.xml` and `public/robots.txt` before submitting to Google Search Console.
+7. **Domain & XML sitemap / robots.txt:** `siteConfig.siteUrl` is set to `https://kingsmanlandscaping.co.uk`, and the sitemap and robots file use the same confirmed domain. The existing HashRouter setup is retained; if you later switch to clean BrowserRouter URLs, configure host rewrites and align the sitemap/canonical paths.
+
+## Vercel deployment
+
+The Vercel project uses framework `vite`, install command `npm install`, build command `npm run build` and output directory `dist`.
+The npm scripts invoke Vite through Node explicitly because this repository includes `node_modules` in Git and its `.bin` files may not retain execute permissions.
 
 ---
 
