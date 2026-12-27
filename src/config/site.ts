@@ -6,8 +6,8 @@
 
 export const siteConfig = {
   name: 'Kingsman Landscaping',
-  // Leave blank until a production domain is confirmed. Canonicals then use window.location.origin.
-  siteUrl: '',
+  // Confirmed production domain supplied by the owner.
+  siteUrl: 'https://kingsmanlandscaping.co.uk',
   locale: 'en_GB',
   country: 'GB',
   defaultOgImagePath: '/images/og-cover.jpg',
