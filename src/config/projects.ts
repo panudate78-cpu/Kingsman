@@ -1,9 +1,10 @@
 /**
  * Projects & gallery filter configuration.
  *
- * IMPORTANT: No completed-project photographs have been supplied yet.
- * The six entries below are CLEARLY LABELLED ILLUSTRATIVE PLACEHOLDERS — they are
- * category examples to demonstrate layout and are NOT claims of completed work.
+ * IMPORTANT: The six entries below are DEMO GALLERY LAYOUTS. Their photography is
+ * AI-generated and included only to showcase the design; it is NOT a claim of
+ * completed Kingsman Landscaping work. Replace the image slots and details with
+ * your own real project stories and photographs before publication.
  *
  * The suggested "Fencing" filter from the brief is intentionally disabled because
  * fencing is not listed among Kingsman Landscaping's services on Yell. Only
@@ -62,7 +63,7 @@ export const projects: ProjectItem[] = [
     isPlaceholder: true,
     categories: ['gardens'],
     serviceSlugs: ['hard-landscaping', 'turfing'],
-    summary: 'Illustrative placeholder layout for a full garden transformation — replace with your own project story and photos.',
+    summary: 'Demo garden transformation gallery — replace with your own project story and photographs.',
     imageKeys: ['project01Main', 'project01Detail', 'project01Wide'],
     beforeKey: 'project01Before',
     afterKey: 'project01After',
@@ -75,7 +76,7 @@ export const projects: ProjectItem[] = [
     isPlaceholder: true,
     categories: ['patios'],
     serviceSlugs: ['patios'],
-    summary: 'Illustrative placeholder layout for patio design and installation photography and project notes.',
+    summary: 'Demo patio design gallery — replace with your own project story and photographs.',
     imageKeys: ['project02Main', 'project02Detail', 'project02Wide'],
     beforeKey: 'project02Before',
     afterKey: 'project02After',
@@ -88,7 +89,7 @@ export const projects: ProjectItem[] = [
     isPlaceholder: true,
     categories: ['driveways'],
     serviceSlugs: ['paving-driveways', 'block-paving'],
-    summary: 'Illustrative placeholder layout for paving and driveway work — add photographs and materials used.',
+    summary: 'Demo paving and driveway gallery — add your own photographs and materials used.',
     imageKeys: ['project03Main', 'project03Detail', 'project03Wide'],
     beforeKey: 'project03Before',
     afterKey: 'project03After',
@@ -101,7 +102,7 @@ export const projects: ProjectItem[] = [
     isPlaceholder: true,
     categories: ['gardens'],
     serviceSlugs: ['hard-landscaping', 'turfing'],
-    summary: 'Illustrative placeholder layout for lawn, turfing and garden landscaping work to be showcased here.',
+    summary: 'Demo lawn and garden landscaping gallery — replace with your own project photographs.',
     imageKeys: ['project04Main', 'project04Detail', 'project04Wide'],
     beforeKey: 'project04Before',
     afterKey: 'project04After',
@@ -116,7 +117,7 @@ export const projects: ProjectItem[] = [
     isPlaceholder: true,
     categories: ['other', 'gardens'],
     serviceSlugs: ['garden-walling', 'hard-landscaping'],
-    summary: 'Illustrative placeholder slot for garden walling and hard landscaping photography (Yell-listed service).',
+    summary: 'Demo garden walling gallery — replace with your own project photography (Yell-listed service).',
     imageKeys: ['project05Main', 'project05Detail', 'project05Wide'],
     beforeKey: 'project05Before',
     afterKey: 'project05After',
@@ -129,7 +130,7 @@ export const projects: ProjectItem[] = [
     isPlaceholder: true,
     categories: ['gardens', 'other'],
     serviceSlugs: ['hard-landscaping', 'patios', 'turfing'],
-    summary: 'Illustrative placeholder layout for a multi-feature garden project combining hard landscaping and lawns.',
+    summary: 'Demo multi-feature garden gallery — replace with your own hard landscaping and lawn photographs.',
     imageKeys: ['project06Main', 'project06Detail', 'project06Wide'],
     beforeKey: 'project06Before',
     afterKey: 'project06After',

@@ -18,15 +18,15 @@ export function ServiceAreasSection({ withBackground = true }: { withBackground?
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#4E554E]">{serviceAreasContent.intro}</p>
 
-          <div className="mt-8 rounded-sm border border-line bg-white p-5 sm:p-6">
+          <div className="mt-8 rounded-sm border border-forest bg-forest p-5 text-paper shadow-[0_18px_38px_-26px_rgba(18,61,44,0.65)] sm:p-6">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ivory text-botanical">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-paper/10 text-gold">
                 <MapPin className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.16em] text-botanical">Business location</p>
-                <p className="mt-1 font-serif text-2xl text-ink">Kingston, Surrey</p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#5B625B]">
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-gold">Business location</p>
+                <p className="mt-1 font-serif text-2xl text-paper">Kingston, Surrey</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-paper/70">
                   Surrounding towns are not published as a fixed radius until confirmed by the team.
                 </p>
               </div>

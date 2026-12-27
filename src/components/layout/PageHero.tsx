@@ -12,10 +12,10 @@ interface PageHeroProps {
 
 export function PageHero({ eyebrow, title, intro, breadcrumb }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-ivory pt-10 pb-14 sm:pt-14 sm:pb-20">
+    <section className="relative overflow-hidden border-b border-sage/60 bg-gradient-to-br from-ivory via-paper to-sage/30 pt-10 pb-14 sm:pt-14 sm:pb-20">
       {/* Delicate botanical watermark on right */}
-      <div className="pointer-events-none absolute right-6 top-6 hidden opacity-20 lg:block" aria-hidden="true">
-        <CrownMark size={120} className="text-sage" />
+      <div className="pointer-events-none absolute right-6 top-6 hidden opacity-25 lg:block" aria-hidden="true">
+        <CrownMark size={120} className="text-clay" />
       </div>
 
       <div className="container-site relative z-10">

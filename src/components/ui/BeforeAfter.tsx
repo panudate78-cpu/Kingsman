@@ -33,6 +33,7 @@ export function BeforeAfter({
   const beforeAsset = getImage(beforeKey);
   const afterAsset = getImage(afterKey);
   const hasRealPhotos = Boolean(beforeAsset.src && afterAsset.src);
+  const hasDemoPhotos = Boolean(beforeAsset.isDemo || afterAsset.isDemo);
 
   return (
     <div className={`flex w-full flex-col ${fill ? 'h-full min-h-0 flex-1' : ''} ${className}`}>
@@ -106,7 +107,10 @@ export function BeforeAfter({
       {/* Below-frame caption strip — never overlaps the drawings */}
       <div className={`${fill ? 'pt-2' : 'mt-2.5'} flex flex-wrap items-center justify-between gap-x-3 gap-y-1`}>
         {hasRealPhotos ? (
-          <p className="text-xs leading-relaxed text-[#5B625B]">Drag the slider (or use the arrow keys) to compare.</p>
+          <p className="text-xs leading-relaxed text-[#5B625B]">
+            {hasDemoPhotos ? 'Demo comparison — replace with your own matched photos. ' : ''}
+            Drag the slider (or use the arrow keys) to compare.
+          </p>
         ) : (
           <>
             <span className="text-[10px] font-medium tracking-[0.05em] text-ink sm:text-xs sm:tracking-[0.08em]">[ADD BEFORE PHOTO]</span>

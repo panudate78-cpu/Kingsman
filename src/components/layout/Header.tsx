@@ -84,7 +84,7 @@ export function Header() {
           <div className="flex items-center gap-3">
             <Link
               to="/contact"
-              className="hidden min-h-[46px] items-center justify-center rounded-sm bg-botanical px-5 py-2.5 text-sm font-medium text-[#FAFAF7] transition-colors hover:bg-[#2D473A] sm:inline-flex"
+              className="hidden min-h-[46px] items-center justify-center rounded-sm bg-botanical px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-forest sm:inline-flex"
             >
               Get a Free Quote
             </Link>
@@ -138,7 +138,7 @@ export function Header() {
             <div className="mt-8 space-y-3 pb-6">
               <Link
                 to="/contact"
-                className="flex min-h-[52px] w-full items-center justify-center rounded-sm bg-botanical px-6 text-base font-medium text-[#FAFAF7]"
+                className="flex min-h-[52px] w-full items-center justify-center rounded-sm bg-botanical px-6 text-base font-medium text-paper"
               >
                 Get a Free Quote
               </Link>

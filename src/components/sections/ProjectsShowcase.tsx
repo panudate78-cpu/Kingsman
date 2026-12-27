@@ -136,10 +136,10 @@ export function ProjectsShowcase({ list = defaultProjects }: { list?: ProjectIte
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#5B625B]" aria-live="off">
                   {curtainT < 0.35
-                    ? 'Six placeholder plates · 3-column grid'
+                    ? 'Six demo photo plates · 3-column grid'
                     : curtainT < 0.85
-                    ? 'Parting to reveal Before & After…'
-                    : 'Before & After comparison · Placeholder preview'}
+                    ? 'Parting to reveal the comparison…'
+                    : 'Before & After · demo comparison'}
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5" aria-label="Open a project plate">
                   {six.map((p, i) => (
@@ -312,7 +312,7 @@ export function ProjectsShowcase({ list = defaultProjects }: { list?: ProjectIte
               <BeforeAfter
                 beforeKey={compareProject.beforeKey}
                 afterKey={compareProject.afterKey}
-                title={`${compareProject.title} (placeholder preview)`}
+                title={`${compareProject.title} — demo comparison slot`}
               />
             </div>
           )}

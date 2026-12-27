@@ -50,7 +50,7 @@ export function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <SiteImage imageKey="aboutTeam" labelMode="tag" badgeText="Team photo placeholder" />
+            <SiteImage imageKey="aboutTeam" labelMode="tag" badgeText="Demo team photography" />
             <p className="mt-3 text-xs text-[#5B625B]">
               Portrait ratio 4:5 · Replace with a photograph of the Kingsman Landscaping team.
             </p>
@@ -62,7 +62,7 @@ export function AboutPage() {
       <section className="bg-ivory py-20 sm:py-28" aria-labelledby="our-approach">
         <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="order-2 lg:order-1 lg:col-span-5">
-            <SiteImage imageKey="aboutWorkInProgress" badgeText="Work in progress placeholder" />
+            <SiteImage imageKey="aboutWorkInProgress" badgeText="Demo work in progress photography" />
             <p className="mt-3 text-xs text-[#5B625B]">
               4:3 landscape · Shows landscaping work in progress once uploaded.
             </p>
@@ -125,7 +125,7 @@ export function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <SiteImage imageKey="aboutCompleted" badgeText="Completed garden placeholder" />
+              <SiteImage imageKey="aboutCompleted" badgeText="Demo completed garden photography" />
               <p className="mt-3 text-xs text-[#5B625B]">Replace with a photograph of a completed garden project.</p>
             </div>
           </div>

@@ -29,7 +29,7 @@ and the canonical URLs in `src/components/seo/SEO.tsx` aligned with whichever UR
 | What to edit | File |
 |---|---|
 | Business name, phone, email, location, hours, payment methods, social URLs, form endpoint, anti-spam limits | `src/config/business.ts` |
-| Images (all placeholders and real photos — hero, services, projects, before/after, team) | `src/config/images.ts` |
+| Images (replaceable demo/real photos — hero, services, projects, before/after, team) | `src/config/images.ts` |
 | Services (currently 8 cards covering all 9 Yell service keywords) | `src/config/services.ts` |
 | Projects, gallery photos per project, before/after pair keys, filters | `src/config/projects.ts` |
 | Reviews (real quotes with source links + placeholder slots) | `src/config/reviews.ts` |
@@ -39,6 +39,9 @@ and the canonical URLs in `src/components/seo/SEO.tsx` aligned with whichever UR
 
 **No public admin dashboard is included** — by design, to avoid fake or insecure editing tools. All values above are simple
 TypeScript arrays/objects; redeploying after edits updates the whole site.
+
+The colour palette is centralized in `src/index.css` under `@theme`: deep forest green, fresh moss, warm clay and gold
+accent colours. Edit those tokens to change the site-wide look without rewriting individual components.
 
 ---
 
@@ -60,6 +63,10 @@ trimmed lockup, `1:1` for the square original). White sidebars that surrounded t
 ---
 
 ## 3. Adding real photographs (no redesign)
+
+The site includes **20 original AI-generated demo photographs** in `src/assets/photos/demo/`. They make the layout easy to
+showcase, but are not photographs of completed Kingsman Landscaping work. Overwrite those files with your own photos, or
+change the imports/slot values in `src/config/images.ts`; no component changes are needed.
 
 All photo slots are registered in `src/config/images.ts`. While `src: ''` is empty, `<SiteImage>` renders:
 - a fixed aspect-ratio frame (no layout shift),
@@ -108,7 +115,9 @@ Sources used:
    returned an AWS WAF bot challenge on direct fetch, so **star ratings and review dates are omitted**, and there is a full note on
    `/#/reviews` asking you to confirm them on the live Bark profile before launch. Yell is accurately shown as having 0 ratings.
    Future review slots use the clearly marked placeholders (`Customer review will appear here.`, `Customer name placeholder`, `Review text placeholder`, `Review source placeholder`).
-6. **Projects:** All 6 project cards are badged `Illustrative placeholder — not a completed project`. Filters show only
+6. **Projects:** All 6 project cards are badged `Demo project`; their gallery photography is AI-generated demo imagery, not
+   completed-project evidence. Projects 01–05 include demo before/after pairs; project 06 remains an empty comparison slot
+   until you add a matched pair. Filters show only
    `All Projects, Gardens, Patios, Driveways, Other` because `fencing.confirmed` is `false` in `src/config/projects.ts`
    (fencing is not in the Yell services list). Set `confirmed: true` and add a fencing service only once confirmed.
 7. **Domain & XML sitemap / robots.txt:** `siteConfig.siteUrl` is `''` until a domain is confirmed (runtime canonical tags then use `window.location.origin`).

@@ -7,7 +7,7 @@ const icons = [Hammer, Compass, MessageCircle, Sprout];
 export function WhyChooseSection({ withBackground = true }: { withBackground?: boolean }) {
   const { heading, items, eyebrow } = homeContent.whyChoose;
   return (
-    <section className={`${withBackground ? 'bg-paper' : 'bg-ivory'} py-20 sm:py-28`} aria-labelledby="why-choose-heading">
+    <section className={`${withBackground ? 'bg-gradient-to-br from-paper to-ivory' : 'bg-gradient-to-br from-ivory to-sage/25'} py-20 sm:py-28`} aria-labelledby="why-choose-heading">
       <div className="container-site">
         <SectionHeading id="why-choose-heading" eyebrow={eyebrow} title={heading} />
 
@@ -18,10 +18,10 @@ export function WhyChooseSection({ withBackground = true }: { withBackground?: b
               <div key={item.title} className="h-full bg-white p-7 sm:p-8">
                 <Reveal delay={i * 70}>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-sage/50 bg-ivory/70 text-botanical">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-clay/30 bg-clay/10 text-clay">
                       <Icon className="h-5 w-5" strokeWidth={1.25} aria-hidden="true" />
                     </span>
-                    <span className="font-serif text-lg italic text-sage">0{i + 1}</span>
+                    <span className="font-serif text-lg italic text-moss">0{i + 1}</span>
                   </div>
                   <h3 className="mt-7 font-serif text-[1.65rem] leading-tight text-ink">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#4E554E]">{item.description}</p>
