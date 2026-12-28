@@ -21,7 +21,7 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
 
 /**
  * Per-page SEO metadata (titles, descriptions, canonical, Open Graph, Twitter card)
- * plus verified LocalBusiness structured data — NO ratings or review schema added.
+ * plus LocalBusiness structured data.
  */
 export function SEO({ title, description, path }: SEOProps) {
   useEffect(() => {

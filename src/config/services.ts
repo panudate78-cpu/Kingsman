@@ -1,16 +1,5 @@
-/**
- * Services configuration.
- *
- * Kingsman Landscaping's Yell profile lists these 9 service keywords:
- *   Artificial Grass, Decking, Patio Design, Patios, Paving and Driveways,
- *   Turfing Services, Hard Landscaping, Block Paving, Garden Walling.
- * They are presented below as 8 service cards ("Patios" and "Patio Design" are
- * grouped together) so every listed service is represented and traceable.
- *
- * Unverified categories (e.g. fencing & gates, garden maintenance) are NOT
- * presented as confirmed services. `unconfirmedServiceSuggestions` at the bottom
- * is kept for reference only and is never rendered as a confirmed service.
- */
+/** Services configuration. */
+
 
 export type ServiceIconKey =
   | 'patio'
@@ -26,8 +15,6 @@ export interface ServiceItem {
   id: string;
   slug: string;
   title: string;
-  yellTerms: string[];
-  confirmedOnYell: true;
   icon: ServiceIconKey;
   imageKey: string;
   category: 'patios' | 'driveways' | 'gardens' | 'other';
@@ -41,15 +28,13 @@ export const services: ServiceItem[] = [
     id: 'patios',
     slug: 'patios',
     title: 'Patios & Patio Design',
-    yellTerms: ['Patios', 'Patio Design'],
-    confirmedOnYell: true,
     icon: 'patio',
     imageKey: 'servicePatios',
     category: 'patios',
     shortDescription:
       'Patios and patio layouts shaped around how you want to sit, dine and spend time outdoors.',
     detailParagraphs: [
-      'A well-planned patio gives a garden a natural focal point — somewhere to gather, eat outside or simply enjoy a quiet corner. Kingsman Landscaping’s Yell listing includes both Patios and Patio Design.',
+      'A well-planned patio gives a garden a natural focal point — somewhere to gather, eat outside or simply enjoy a quiet corner. We can help you create a layout that suits your space.',
       'Share how you would like to use the space, the approximate size and any ideas you have for layout and finish. Every quote is discussed around your garden and requirements rather than a one-size-fits-all package.',
     ],
     discussionPoints: [
@@ -64,15 +49,13 @@ export const services: ServiceItem[] = [
     id: 'hard-landscaping',
     slug: 'hard-landscaping',
     title: 'Hard Landscaping',
-    yellTerms: ['Hard Landscaping'],
-    confirmedOnYell: true,
     icon: 'landscape',
     imageKey: 'serviceHardLandscaping',
     category: 'gardens',
     shortDescription:
       'Structural garden work that brings together levels, surfaces and defined outdoor areas.',
     detailParagraphs: [
-      'Hard landscaping forms the structure of an outdoor space — the paved areas, levels, edging and built elements around which planting and lawns sit. Hard Landscaping is listed on Kingsman Landscaping’s Yell profile.',
+      'Hard landscaping forms the structure of an outdoor space — the paved areas, levels, edging and built elements around which planting and lawns sit. We can help shape the layout around your garden.',
       'Whether you are refreshing part of a garden or planning a broader change of layout, an initial conversation helps establish what is needed, in what order, and what suits your space.',
     ],
     discussionPoints: [
@@ -86,15 +69,13 @@ export const services: ServiceItem[] = [
     id: 'paving-driveways',
     slug: 'paving-driveways',
     title: 'Paving & Driveways',
-    yellTerms: ['Paving and Driveways'],
-    confirmedOnYell: true,
     icon: 'driveway',
     imageKey: 'serviceDriveways',
     category: 'driveways',
     shortDescription:
       'Paving and driveway work to refresh kerb appeal and create practical access to your property.',
     detailParagraphs: [
-      'Paving and driveways are key parts of how a home looks and functions from the street and throughout the year. Kingsman Landscaping’s listing describes helping customers build their ideal “garden/ driveway” and lists Paving and Driveways on Yell.',
+      'Paving and driveways are key parts of how a home looks and functions from the street and throughout the year. We can help create a practical, attractive finish for your property.',
       'Tell us about the size of the area, how you use your driveway and the finish you prefer. Photographs of the current driveway or paved area are helpful to include with your enquiry.',
     ],
     discussionPoints: [
@@ -108,15 +89,13 @@ export const services: ServiceItem[] = [
     id: 'block-paving',
     slug: 'block-paving',
     title: 'Block Paving',
-    yellTerms: ['Block Paving'],
-    confirmedOnYell: true,
     icon: 'blocks',
     imageKey: 'serviceBlockPaving',
     category: 'driveways',
     shortDescription:
       'Block paving options for driveways, pathways and patios with a range of laying patterns.',
     detailParagraphs: [
-      'Block paving is a classic choice for driveways, paths and paved areas, offering a wide choice of colours and laying patterns. Block Paving is specifically listed among Kingsman Landscaping’s services on Yell.',
+      'Block paving is a classic choice for driveways, paths and paved areas, offering a wide choice of colours and laying patterns. We can help you choose a finish that suits your garden.',
       'Request a free, no-obligation quote to discuss patterns, borders and how block paving might work alongside the rest of your garden design.',
     ],
     discussionPoints: [
@@ -130,15 +109,13 @@ export const services: ServiceItem[] = [
     id: 'garden-walling',
     slug: 'garden-walling',
     title: 'Garden Walling',
-    yellTerms: ['Garden Walling'],
-    confirmedOnYell: true,
     icon: 'wall',
     imageKey: 'serviceWalling',
     category: 'other',
     shortDescription:
       'Garden walls and brickwork features that add definition, structure and character.',
     detailParagraphs: [
-      'Garden walls can frame a patio, define borders, help shape changes in level or create a backdrop for planting. Garden Walling is listed on Kingsman Landscaping’s Yell profile.',
+      'Garden walls can frame a patio, define borders, help shape changes in level or create a backdrop for planting. We can help create a feature that suits your space.',
       'Include rough lengths and heights where you know them, and photographs of the area, so your enquiry gives a clear starting point for a conversation and quotation.',
     ],
     discussionPoints: [
@@ -152,15 +129,13 @@ export const services: ServiceItem[] = [
     id: 'decking',
     slug: 'decking',
     title: 'Decking',
-    yellTerms: ['Decking'],
-    confirmedOnYell: true,
     icon: 'decking',
     imageKey: 'serviceDecking',
     category: 'patios',
     shortDescription:
       'Decked seating and entertaining areas for a comfortable connection with your garden.',
     detailParagraphs: [
-      'Decking can create a warm, level area for outdoor furniture and planting, particularly where a garden sits above or alongside a lawn. Decking is one of the services listed on Yell for Kingsman Landscaping.',
+      'Decking can create a warm, level area for outdoor furniture and planting, particularly where a garden sits above or alongside a lawn. We can help design a deck that connects with your outdoor space.',
       'Let us know where you are considering decking, roughly how large you would like it to be and how it will connect with the rest of your outdoor space.',
     ],
     discussionPoints: [
@@ -174,15 +149,13 @@ export const services: ServiceItem[] = [
     id: 'turfing',
     slug: 'turfing',
     title: 'Turfing Services',
-    yellTerms: ['Turfing Services'],
-    confirmedOnYell: true,
     icon: 'turf',
     imageKey: 'serviceTurf',
     category: 'gardens',
     shortDescription:
       'Fresh turf to give tired or newly landscaped gardens a clean, green finish.',
     detailParagraphs: [
-      'A new lawn can transform how finished and welcoming a garden feels, tying together patios, borders and paths. Turfing Services are listed on Kingsman Landscaping’s Yell profile.',
+      'A new lawn can transform how finished and welcoming a garden feels, tying together patios, borders and paths. We can help create a clean, green finish for your garden.',
       'New turf is often planned alongside patios or garden reshaping so that levels and edges meet neatly. Mention any wider work you are considering when requesting your quote.',
     ],
     discussionPoints: [
@@ -196,15 +169,13 @@ export const services: ServiceItem[] = [
     id: 'artificial-grass',
     slug: 'artificial-grass',
     title: 'Artificial Grass',
-    yellTerms: ['Artificial Grass'],
-    confirmedOnYell: true,
     icon: 'grass',
     imageKey: 'serviceArtificialGrass',
     category: 'other',
     shortDescription:
       'Artificial grass installation for gardens that stay green and tidy with less upkeep.',
     detailParagraphs: [
-      'Artificial grass is a popular option for homeowners looking for a consistently green, usable lawn area. Artificial Grass is listed on Kingsman Landscaping’s Yell profile and Kingsman Landscaping also appears in Bark’s Artificial Grass Installers categories.',
+      'Artificial grass is a popular option for homeowners looking for a consistently green, usable lawn area. We can help create a low-maintenance lawn that suits your garden.',
       'Discuss the shape and size of your space, how the lawn is used and how edges meet patios, paths or borders to find the right approach for your garden.',
     ],
     discussionPoints: [
@@ -214,18 +185,6 @@ export const services: ServiceItem[] = [
       'Borders, edging or planting alongside the lawn',
     ],
   },
-];
-
-/**
- * Reference only — NOT rendered as confirmed services.
- * These appeared in the brief's suggestion list or third-party directories, but are
- * not confirmed on the supplied Yell services list. Add to `services` above only
- * once Kingsman Landscaping confirms them.
- */
-export const unconfirmedServiceSuggestions = [
-  'Fencing & Gates (listed on some third-party profiles, not in the Yell services list)',
-  'Garden Maintenance',
-  'General Garden Renovations (confirm scope — Hard Landscaping and Patio Design are confirmed)',
 ];
 
 export function getServiceBySlug(slug?: string) {

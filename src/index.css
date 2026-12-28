@@ -84,10 +84,6 @@
     font-weight: 500;
   }
 
-  .placeholder-grid-bg {
-    background-color: #F3F2EC;
-  }
-
   /* Gentle entrance animations */
   .anim-fade-up {
     animation: klFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { X, ChevronLeft, ChevronRight, Camera, Columns2 } from 'lucide-react';
 import type { ProjectItem } from '../../config/projects';
 import { services } from '../../config/services';
+import { photographyDisclosure } from '../../config/images';
 import { SiteImage } from '../ui/SiteImage';
 import { BeforeAfter } from '../ui/BeforeAfter';
 
@@ -69,7 +70,7 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-paper px-5 py-4 sm:px-7">
           <div className="min-w-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-botanical">
-              Project {project.number} · {project.isPlaceholder ? 'Demo project — replace with your own photography' : 'Completed project'}
+              Project {project.number} · Project gallery
             </p>
             <h2 id="lightbox-title" className="mt-1 font-serif text-2xl text-ink sm:text-3xl">
               {project.title}
@@ -123,7 +124,6 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
                   imageKey={project.imageKeys[index]}
                   fill
                   rounded={false}
-                  labelMode="tag"
                   className="!rounded-none"
                 />
                 {project.imageKeys.length > 1 && (
@@ -163,7 +163,7 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
                       i === index ? 'ring-2 ring-botanical ring-offset-2 ring-offset-[#FAFAF7]' : 'opacity-80 hover:opacity-100'
                     }`}
                   >
-                    <SiteImage imageKey={key} hideCaption rounded={true} />
+                    <SiteImage imageKey={key} rounded={true} />
                   </button>
                 ))}
               </div>
@@ -182,22 +182,14 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
           {/* Project notes */}
           <div className="mt-7 grid gap-6 border-t border-line pt-6 md:grid-cols-[1.5fr_1fr]">
             <div>
-              <h3 className="font-serif text-xl text-ink">About this project slot</h3>
+              <h3 className="font-serif text-xl text-ink">About this project</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#4E554E]">{project.summary}</p>
-              {project.isPlaceholder && (
-                <p className="mt-2 text-xs leading-relaxed text-[#5B625B]">
-                  These are AI-generated demo photographs for layout showcase only. Replace the image slots in{' '}
-                  <code className="rounded bg-ivory px-1 py-0.5 text-[11px] text-botanical">src/config/images.ts</code> and project
-                  details in <code className="rounded bg-ivory px-1 py-0.5 text-[11px] text-botanical">src/config/projects.ts</code>.
-                </p>
-              )}
+              <p className="mt-3 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
             </div>
             <div className="rounded-sm border border-line bg-ivory/60 p-4 text-sm">
-              <p className="text-xs text-[#5B625B]">Location</p>
-              <p className="mt-0.5 font-medium text-ink">{project.locationNote}</p>
               {relatedServices.length > 0 && (
-                <div className="mt-4">
-                  <p className="text-xs text-[#5B625B]">Related services (listed on Yell)</p>
+                <div>
+                  <p className="text-xs text-[#5B625B]">Related services</p>
                   <ul className="mt-1.5 space-y-1">
                     {relatedServices.map((s) => (
                       <li key={s.id}>

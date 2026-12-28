@@ -1,17 +1,15 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Check, ArrowUpRight, Sprout } from 'lucide-react';
+import { Check, Sprout } from 'lucide-react';
 import { pageMeta } from '../config/site';
-import { homeContent } from '../config/content';
-import { listingUrls } from '../config/business';
-import { services, unconfirmedServiceSuggestions } from '../config/services';
+import { services } from '../config/services';
 import { usePrefersReducedMotion } from '../hooks/useMotion';
 import { SEO } from '../components/seo/SEO';
 import { PageHero } from '../components/layout/PageHero';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { SiteImage } from '../components/ui/SiteImage';
 import { ButtonLink } from '../components/ui/Buttons';
-import { Eyebrow, SourceDetails } from '../components/ui/Primitives';
+import { Eyebrow } from '../components/ui/Primitives';
 import { CtaSection } from '../components/layout/CtaSection';
 
 export function ServicesPage() {
@@ -44,26 +42,15 @@ export function ServicesPage() {
         breadcrumb="Our Services"
       />
 
-      {/* Provenance & jump links */}
-      <section className="bg-paper pt-14 sm:pt-20" aria-label="Confirmed services summary">
+      <section className="bg-paper pt-14 sm:pt-20" aria-label="Services overview">
         <div className="container-site">
-          <div className="flex flex-col justify-between gap-6 rounded-sm border border-sage/45 bg-ivory p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="rounded-sm border border-sage/45 bg-ivory p-6 sm:p-8">
             <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-botanical">Verified service list</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-botanical">Landscaping services</p>
               <p className="mt-2 text-sm leading-relaxed text-[#3F473F] sm:text-base">
-                Every service below appears on Kingsman Landscaping’s Yell listing. Yell lists 9 service keywords —{' '}
-                <span className="font-medium">Patios</span> and <span className="font-medium">Patio Design</span> are grouped
-                together on one card so the 8 cards cover all 9 keywords. Nothing unverified is presented as confirmed.
+                Explore our range of garden, patio, driveway and hard landscaping services, with practical ideas for your next project.
               </p>
             </div>
-            <a
-              href={listingUrls.yellProfile}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-botanical hover:underline"
-            >
-              Check Yell listing <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-            </a>
           </div>
 
           {/* Jump navigation to detail sections */}
@@ -126,18 +113,7 @@ export function ServicesPage() {
         >
           <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className={`lg:col-span-6 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-              <SiteImage imageKey={service.imageKey} badgeText="Demo service photography" />
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B625B]">
-                <span>
-                  Listed on Yell as:{' '}
-                  <span className="font-medium text-ink">
-                    {service.yellTerms.map((t) => `“${t}”`).join(' and ')}
-                  </span>
-                </span>
-                <span className="rounded-sm bg-ivory px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-botanical">
-                  Confirmed on Yell
-                </span>
-              </div>
+              <SiteImage imageKey={service.imageKey} />
             </div>
 
             <div className={`lg:col-span-6 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
@@ -170,10 +146,10 @@ export function ServicesPage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <ButtonLink to="/contact" variant="primary" state={{ serviceSlug: service.slug }}>
-                  Request a Free Quote for {service.yellTerms[0]}
+                  Request a Free Quote for {service.title}
                 </ButtonLink>
                 <Link to="/projects" className="text-sm font-medium text-botanical underline-offset-4 hover:underline">
-                  View gallery layout
+                  View project gallery
                 </Link>
               </div>
             </div>
@@ -181,25 +157,6 @@ export function ServicesPage() {
         </section>
       ))}
 
-      <section className="bg-paper py-12" aria-label="Service confirmation notes">
-        <div className="container-site space-y-4">
-          <SourceDetails title="Why some suggested categories are not listed here">
-            <p>
-              To avoid presenting unconfirmed work as a service Kingsman Landscaping provides, we only publish categories
-              from the supplied listings. Categories suggested in planning notes or seen on third-party directories — such
-              as fencing & gates or ongoing garden maintenance — are held in the config file for reference and can be added
-              as soon as the business confirms them.
-            </p>
-            <p className="text-xs text-[#5B625B]">Reference list in src/config/services.ts: {unconfirmedServiceSuggestions.join(' · ')}</p>
-          </SourceDetails>
-          <SourceDetails
-            title="Yell service keywords used on this page"
-            items={[
-              homeContent.services.provenanceNote + ` Listed keywords: ${services.flatMap((s) => s.yellTerms).join(', ')}.`,
-            ]}
-          />
-        </div>
-      </section>
 
       <CtaSection />
     </>

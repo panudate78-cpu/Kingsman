@@ -5,25 +5,11 @@ import { business } from '../config/business';
 import { siteConfig } from '../config/site';
 import { SEO } from '../components/seo/SEO';
 import { PageHero } from '../components/layout/PageHero';
-import { SourceDetails } from '../components/ui/Primitives';
 
-function LegalShell({
-  children,
-  notes,
-}: {
-  children: ReactNode;
-  notes: string[];
-}) {
+function LegalShell({ children }: { children: ReactNode }) {
   return (
     <div className="bg-paper py-16 sm:py-20">
-      <div className="container-site max-w-4xl space-y-8">
-        <div className="mb-8 rounded-sm border border-sage/45 bg-ivory px-5 py-4 text-xs leading-relaxed text-[#3F473F]">
-          <strong>Template for owner review:</strong> This policy is drafted around how this website currently works. It is
-          clearly marked for the business owner to review and confirm (including contact email and retention details) before publication.
-        </div>
-        {children}
-        <SourceDetails title="Editable placeholders in this policy" items={notes} />
-      </div>
+      <div className="container-site max-w-4xl space-y-8">{children}</div>
     </div>
   );
 }
@@ -41,13 +27,7 @@ export function PrivacyPolicyPage() {
         intro="How Kingsman Landscaping handles personal information when you contact us about landscaping work."
         breadcrumb="Privacy Policy"
       />
-      <LegalShell
-        notes={[
-          'Contact email: [ADD EMAIL ADDRESS] — replace by setting business.email in src/config/business.ts.',
-          'Retention period: [CONFIRM RETENTION PERIOD] — agree how long enquiry correspondence and photos are kept (for example 12 months) and update the section below.',
-          'Once you connect an email/form delivery provider, name that provider (e.g. your form service) in the “Who we share data with” section.',
-        ]}
-      >
+      <LegalShell>
         <section className="space-y-3">
           <h2 className={proseH2}>1. Who we are</h2>
           <p className={proseP}>
@@ -59,14 +39,12 @@ export function PrivacyPolicyPage() {
             <a href={business.phoneHref} className="font-medium text-botanical hover:underline">{business.phone}</a> or use the
             details below:
           </p>
-          <p className={proseP}>
-            Email:{' '}
-            {business.email ? (
+          {business.email && (
+            <p className={proseP}>
+              Email:{' '}
               <a href={`mailto:${business.email}`} className="font-medium text-botanical hover:underline">{business.email}</a>
-            ) : (
-              <span className="rounded border border-dashed border-sage px-2 py-0.5 text-sm font-medium">[ADD EMAIL ADDRESS]</span>
-            )}
-          </p>
+            </p>
+          )}
         </section>
 
         <section className="space-y-3">
@@ -87,14 +65,8 @@ export function PrivacyPolicyPage() {
         <section className="space-y-3">
           <h2 className={proseH2}>3. How your enquiry is processed on this site</h2>
           <p className={proseP}>
-            While online delivery is not connected to a backend or email service (the default setup of this build), your form
-            entries are processed <strong>in your own web browser only</strong> to validate the fields, prepare a text summary
-            for you to copy or download, and apply basic anti-spam rate limits. Nothing you type is sent to a website server in
-            that mode.
-          </p>
-          <p className={proseP}>
-            Once the owner connects a genuine enquiry delivery service, submitting the form will transmit your details and any
-            attached photos to that service so Kingsman Landscaping can respond to you.
+            When you submit an enquiry, the information you provide is used to respond to your request and prepare a quotation.
+            We do not use it for unrelated marketing purposes.
           </p>
         </section>
 
@@ -121,8 +93,7 @@ export function PrivacyPolicyPage() {
           <h2 className={proseH2}>5. How long we keep your information</h2>
           <p className={proseP}>
             We keep enquiry details only for as long as reasonably needed to respond to your enquiry, prepare and manage your
-            project and keep appropriate business records. Proposed retention period to be confirmed by the business:{' '}
-            <span className="rounded border border-dashed border-sage px-2 py-0.5 text-sm font-medium">[CONFIRM RETENTION PERIOD]</span>.
+            project and keep appropriate business records.
           </p>
         </section>
 
@@ -130,7 +101,7 @@ export function PrivacyPolicyPage() {
           <h2 className={proseH2}>6. Who we share your information with</h2>
           <p className={proseP}>
             We do not sell your personal information. Details may be processed by trusted service providers who help deliver
-            website hosting or email/form delivery once connected, or where we are legally required to share information by law.
+            website hosting or enquiry delivery, or where we are legally required to share information by law.
           </p>
           <p className={proseP}>
             If you choose to contact us through external platforms such as Bark or Yell, your details will also be handled under
@@ -187,7 +158,7 @@ export function CookiePolicyPage() {
         intro="Details of cookies and local browser storage used by the Kingsman Landscaping website."
         breadcrumb="Cookie Policy"
       />
-      <LegalShell notes={['If analytics or marketing tools are added in future, list their cookies here and update the cookie banner before enabling them.']}>
+      <LegalShell>
         <section className="space-y-3">
           <h2 className={proseH2}>1. Our approach to cookies</h2>
           <p className={proseP}>

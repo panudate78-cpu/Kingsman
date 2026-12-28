@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MoveDown } from 'lucide-react';
 import { projects as defaultProjects, type ProjectItem } from '../../config/projects';
+import { photographyDisclosure } from '../../config/images';
 import { homeContent } from '../../config/content';
 import { clamp, easeInOutCubic, usePrefersReducedMotion } from '../../hooks/useMotion';
 import { SectionHeading } from '../ui/Primitives';
@@ -115,7 +116,7 @@ export function ProjectsShowcase({ list = defaultProjects }: { list?: ProjectIte
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-sm border border-sage/45 bg-ivory/75 px-4 py-3 text-xs leading-relaxed text-[#3F473F] sm:px-5">
-          <p className="max-w-4xl">{homeContent.projects.honestyNote}</p>
+          <p className="max-w-4xl">Explore our project galleries and before-and-after comparisons.</p>
           {curtainEnabled && (
             <span className="inline-flex items-center gap-2 font-medium text-botanical">
               <MoveDown className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -123,6 +124,7 @@ export function ProjectsShowcase({ list = defaultProjects }: { list?: ProjectIte
             </span>
           )}
         </div>
+        <p className="mt-3 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
       </div>
 
       {curtainEnabled ? (
@@ -136,10 +138,10 @@ export function ProjectsShowcase({ list = defaultProjects }: { list?: ProjectIte
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#5B625B]" aria-live="off">
                   {curtainT < 0.35
-                    ? 'Six demo photo plates · 3-column grid'
+                    ? 'Six project galleries · 3-column grid'
                     : curtainT < 0.85
                     ? 'Parting to reveal the comparison…'
-                    : 'Before & After · demo comparison'}
+                    : 'Before & After · project comparison'}
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5" aria-label="Open a project plate">
                   {six.map((p, i) => (
@@ -261,7 +263,7 @@ export function ProjectsShowcase({ list = defaultProjects }: { list?: ProjectIte
                           className="group flex h-full w-full flex-col overflow-hidden rounded-sm border border-line bg-white text-left shadow-[0_14px_34px_-22px_rgba(36,40,36,0.28)]"
                         >
                           <div className="relative min-h-0 flex-1 w-full">
-                            <SiteImage imageKey={p.imageKeys[0]} fill hideCaption rounded={false} className="!rounded-none" />
+                            <SiteImage imageKey={p.imageKeys[0]} fill rounded={false} className="!rounded-none" />
                           </div>
                           <div className="flex items-center justify-between gap-2 border-t border-line bg-white px-4 py-2.5">
                             <span className="truncate font-serif text-lg text-ink">{p.title}</span>
@@ -312,7 +314,7 @@ export function ProjectsShowcase({ list = defaultProjects }: { list?: ProjectIte
               <BeforeAfter
                 beforeKey={compareProject.beforeKey}
                 afterKey={compareProject.afterKey}
-                title={`${compareProject.title} — demo comparison slot`}
+                title={`${compareProject.title} — Before & After`}
               />
             </div>
           )}

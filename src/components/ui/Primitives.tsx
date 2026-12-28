@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Info, ChevronDown } from 'lucide-react';
 import { useInView, usePrefersReducedMotion } from '../../hooks/useMotion';
 
 export function Eyebrow({ children, tone = 'botanical', className = '' }: { children: ReactNode; tone?: 'botanical' | 'light' | 'muted'; className?: string }) {
@@ -146,39 +145,6 @@ export function RevealWords({ text, className = '' }: { text: string; className?
         );
       })}
     </p>
-  );
-}
-
-/** Collapsible, honest source & verification notes — neat and unobtrusive for owners. */
-export function SourceDetails({
-  title = 'Sources & pre-publication notes',
-  items,
-  children,
-}: {
-  title?: string;
-  items?: string[];
-  children?: ReactNode;
-}) {
-  return (
-    <details className="group rounded-sm border border-line bg-paper/80 text-sm text-[#4E554E]">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-botanical focus:outline-none [&::-webkit-details-marker]:hidden">
-        <span className="flex items-center gap-2.5">
-          <Info className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-          {title}
-        </span>
-        <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-300 group-open:rotate-180" strokeWidth={1.5} aria-hidden="true" />
-      </summary>
-      <div className="space-y-3 border-t border-line px-4 py-4 leading-relaxed sm:px-5">
-        {items && (
-          <ul className="list-disc space-y-2 pl-4 marker:text-sage">
-            {items.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
-        )}
-        {children}
-      </div>
-    </details>
   );
 }
 

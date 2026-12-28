@@ -1,6 +1,6 @@
 import { Maximize2 } from 'lucide-react';
 import type { ProjectItem } from '../../config/projects';
-import { allProjectFilters, projectCategoryLabels } from '../../config/projects';
+import { projectCategoryLabels } from '../../config/projects';
 import { SiteImage } from '../ui/SiteImage';
 
 export function ProjectCard({
@@ -10,9 +10,7 @@ export function ProjectCard({
   project: ProjectItem;
   onOpen: (project: ProjectItem) => void;
 }) {
-  const confirmedCats = project.categories.filter((c) =>
-    allProjectFilters.some((f) => f.id === c && f.confirmed),
-  );
+  const categories = project.categories.map((category) => projectCategoryLabels[category]);
 
   return (
     <article className="group flex h-full flex-col rounded-sm border border-sage/50 bg-white p-2.5 transition-all duration-300 hover:border-clay hover:shadow-[0_18px_38px_-26px_rgba(18,61,44,0.35)]">
@@ -20,7 +18,7 @@ export function ProjectCard({
         type="button"
         onClick={() => onOpen(project)}
         className="relative block w-full cursor-pointer overflow-hidden rounded-sm text-left focus:outline-none"
-        aria-label={`Open gallery for ${project.title} (demo project)`}
+        aria-label={`Open gallery for ${project.title}`}
       >
         <div className="overflow-hidden rounded-sm">
           <div className="transition-transform duration-700 ease-out group-hover:scale-[1.035]">
@@ -28,7 +26,6 @@ export function ProjectCard({
               imageKey={project.imageKeys[0]}
               rounded={false}
               className="!rounded-none"
-              labelMode="tag"
             />
           </div>
         </div>
@@ -41,7 +38,7 @@ export function ProjectCard({
         <div className="flex items-center justify-between gap-3">
           <span className="eyebrow text-[#5B625B]">Project {project.number}</span>
           <span className="text-[11px] font-medium text-botanical">
-            {confirmedCats.map((c) => projectCategoryLabels[c]).join(' / ')}
+            {categories.join(' / ')}
           </span>
         </div>
 
@@ -58,9 +55,7 @@ export function ProjectCard({
         <p className="mt-2 flex-1 text-sm leading-relaxed text-[#4E554E]">{project.summary}</p>
 
         <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs">
-          <span className="rounded-sm border border-sage/45 bg-ivory/80 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-botanical">
-            {project.isPlaceholder ? 'Demo project' : 'Completed project'}
-          </span>
+          <span className="text-[#5B625B]">Project gallery</span>
           <button
             type="button"
             onClick={() => onOpen(project)}

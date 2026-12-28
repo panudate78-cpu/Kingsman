@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
-import { getImage } from '../../config/images';
 import { SiteImage } from './SiteImage';
 
 interface BeforeAfterProps {
@@ -14,11 +13,7 @@ interface BeforeAfterProps {
   interactive?: boolean;
 }
 
-/**
- * Accessible before/after comparison slider.
- * Works with real photos OR the labelled placeholders (Before vs After line drawings)
- * and updates automatically as soon as images are supplied in src/config/images.ts.
- */
+/** Accessible before-and-after comparison slider. */
 export function BeforeAfter({
   beforeKey,
   afterKey,
@@ -30,11 +25,6 @@ export function BeforeAfter({
 }: BeforeAfterProps) {
   const [pos, setPos] = useState(initialPosition);
   const [focused, setFocused] = useState(false);
-  const beforeAsset = getImage(beforeKey);
-  const afterAsset = getImage(afterKey);
-  const hasRealPhotos = Boolean(beforeAsset.src && afterAsset.src);
-  const hasDemoPhotos = Boolean(beforeAsset.isDemo || afterAsset.isDemo);
-
   return (
     <div className={`flex w-full flex-col ${fill ? 'h-full min-h-0 flex-1' : ''} ${className}`}>
       {title && (
@@ -51,7 +41,7 @@ export function BeforeAfter({
         style={fill ? undefined : { aspectRatio: '16 / 10' }}
       >
         {/* AFTER layer underneath */}
-        <SiteImage imageKey={afterKey} fill bare rounded={false} className="!rounded-none" />
+        <SiteImage imageKey={afterKey} fill rounded={false} className="!rounded-none" />
 
         {/* BEFORE layer clipped on the left side */}
         <div
@@ -59,7 +49,7 @@ export function BeforeAfter({
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
           aria-hidden="true"
         >
-          <SiteImage imageKey={beforeKey} fill bare rounded={false} className="!rounded-none" />
+          <SiteImage imageKey={beforeKey} fill rounded={false} className="!rounded-none" />
         </div>
 
         {/* Fixed side labels — left is always Before, right is always After */}
@@ -104,21 +94,6 @@ export function BeforeAfter({
         />
       </div>
 
-      {/* Below-frame caption strip — never overlaps the drawings */}
-      <div className={`${fill ? 'pt-2' : 'mt-2.5'} flex flex-wrap items-center justify-between gap-x-3 gap-y-1`}>
-        {hasRealPhotos ? (
-          <p className="text-xs leading-relaxed text-[#5B625B]">
-            {hasDemoPhotos ? 'Demo comparison — replace with your own matched photos. ' : ''}
-            Drag the slider (or use the arrow keys) to compare.
-          </p>
-        ) : (
-          <>
-            <span className="text-[10px] font-medium tracking-[0.05em] text-ink sm:text-xs sm:tracking-[0.08em]">[ADD BEFORE PHOTO]</span>
-            <span className="hidden text-[11px] italic text-[#5B625B] md:inline">Illustrative line-drawing preview</span>
-            <span className="text-[10px] font-medium tracking-[0.05em] text-ink sm:text-xs sm:tracking-[0.08em]">[ADD AFTER PHOTO]</span>
-          </>
-        )}
-      </div>
     </div>
   );
 }

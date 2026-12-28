@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
-import { Info, Columns2 } from 'lucide-react';
+import { Columns2 } from 'lucide-react';
 import { pageMeta } from '../config/site';
 import { projects, visibleProjectFilters, type ProjectCategory, type ProjectItem } from '../config/projects';
-import { homeContent } from '../config/content';
+import { photographyDisclosure } from '../config/images';
 import { SEO } from '../components/seo/SEO';
 import { PageHero } from '../components/layout/PageHero';
 import { ProjectCard } from '../components/cards/ProjectCard';
 import { BeforeAfter } from '../components/ui/BeforeAfter';
 import { ProjectLightbox } from '../components/projects/ProjectLightbox';
-import { Eyebrow, SourceDetails } from '../components/ui/Primitives';
+import { Eyebrow } from '../components/ui/Primitives';
 import { CtaSection } from '../components/layout/CtaSection';
 
 type FilterId = ProjectCategory | 'all';
@@ -36,24 +36,8 @@ export function ProjectsPage() {
         breadcrumb="Our Projects"
       />
 
-      {/* Intro & honesty notice */}
-      <section className="bg-paper pt-16 sm:pt-20" aria-label="About this portfolio">
+      <section className="bg-paper pt-16 sm:pt-20" aria-label="Project gallery">
         <div className="container-site">
-          <div className="rounded-sm border border-sage/50 bg-ivory p-6 sm:p-8">
-            <div className="flex items-start gap-3.5">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-botanical" strokeWidth={1.6} aria-hidden="true" />
-              <div>
-                <p className="text-sm font-semibold text-ink">Demo gallery — ready for your real project photographs</p>
-                <p className="mt-2 text-sm leading-relaxed text-[#3F473F]">{homeContent.projects.honestyNote}</p>
-                <p className="mt-2 text-xs leading-relaxed text-[#5B625B]">
-                  Filters are limited to categories supported by Kingsman Landscaping’s confirmed Yell services (Gardens / hard landscaping,
-                  Patios, Driveways / paving). “Fencing” is intentionally not shown because fencing is not listed in the Yell services list.
-                  Example Project 05 uses Garden Walling (a confirmed Yell service) instead of an unconfirmed fencing example.
-                </p>
-              </div>
-            </div>
-          </div>
-
           {/* Filters */}
           <div className="mt-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
@@ -77,7 +61,7 @@ export function ProjectsPage() {
               })}
             </div>
             <p className="text-xs text-[#5B625B]" aria-live="polite">
-              Showing {filtered.length} of {projects.length} demo project layouts
+              Showing {filtered.length} of {projects.length} projects
             </p>
           </div>
 
@@ -95,10 +79,12 @@ export function ProjectsPage() {
             ))}
           </div>
 
+          <p className="mt-5 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
+
           {filtered.length === 0 && (
             <div className="mt-8 rounded-sm border border-line bg-white p-10 text-center">
-              <p className="font-serif text-2xl text-ink">No demo layouts in this category yet</p>
-              <p className="mt-2 text-sm text-[#5B625B]">Choose another filter above, or add projects in src/config/projects.ts.</p>
+              <p className="font-serif text-2xl text-ink">No projects in this category yet</p>
+              <p className="mt-2 text-sm text-[#5B625B]">Choose another filter above.</p>
             </div>
           )}
 
@@ -118,8 +104,7 @@ export function ProjectsPage() {
                 Before & After Transformations
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#3F473F] sm:text-base">
-                Built to hold genuine before-and-after photographs taken from the same viewpoint. The galleries and the first
-                five comparisons use clearly labelled demo photography; replace them with your own matched pairs.
+                Compare outdoor spaces before and after landscaping work with a simple side-by-side view.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2" aria-label="Choose a project to compare">
@@ -152,29 +137,12 @@ export function ProjectsPage() {
               </div>
               <div className="rounded-sm border border-line bg-white p-6 lg:col-span-4">
                 <Columns2 className="h-6 w-6 text-botanical" strokeWidth={1.4} aria-hidden="true" />
-                <h3 className="mt-4 font-serif text-2xl text-ink">Photography tips for this feature</h3>
-                <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#3F473F] sm:text-sm">
-                  <li>Take the “before” shot before groundwork begins, standing in a clear position.</li>
-                  <li>Take the “after” shot from the same spot, distance and height.</li>
-                  <li>Export in a wide 16:10 ratio for the cleanest alignment.</li>
-                  <li>Add both slots in src/config/images.ts — nothing in the layout needs changing.</li>
-                </ul>
-                <p className="mt-5 text-[11px] uppercase tracking-[0.12em] text-[#5B625B]">Location: {compareProject.locationNote}</p>
+                <h3 className="mt-4 font-serif text-2xl text-ink">Project {compareProject.number}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#3F473F]">{compareProject.summary}</p>
               </div>
             </div>
           )}
 
-          <div className="mt-10">
-            <SourceDetails title="How to upload project photographs later">
-              <p>
-                All project slots are defined in <code className="rounded bg-white px-1 text-xs">src/config/images.ts</code> and organised in{' '}
-                <code className="rounded bg-white px-1 text-xs">src/config/projects.ts</code>. Simply add an image URL (and optional
-                WebP/AVIF versions and responsive srcSet) to a slot to replace its placeholder automatically in the cards, the
-                full-screen lightbox and the before/after sliders. Remember to add descriptive <code>alt</code> text and change{' '}
-                <code>isPlaceholder</code> to <code>false</code> in <code>projects.ts</code> once a real project is added.
-              </p>
-            </SourceDetails>
-          </div>
         </div>
       </section>
 
