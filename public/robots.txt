@@ -1,5 +1,3 @@
-# Kingsman Landscaping — robots.txt
-# Production domain confirmed by the owner.
 User-agent: *
 Allow: /
 

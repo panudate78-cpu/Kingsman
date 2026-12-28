@@ -37,9 +37,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-clay/10 text-clay">
             <Icon className="h-4 w-4 shrink-0" strokeWidth={1.4} aria-hidden="true" />
           </span>
-          <span className="rounded-sm border border-sage/50 bg-ivory px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.14em] text-forest">
-            On Yell
-          </span>
+
         </div>
 
         <h3 className="font-serif text-[1.55rem] leading-[1.15] text-ink transition-colors group-hover:text-botanical">

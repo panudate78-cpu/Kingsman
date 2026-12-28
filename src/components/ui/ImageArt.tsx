@@ -1,15 +1,15 @@
 import { useId } from 'react';
-import type { PlaceholderMotif } from '../../config/images';
+import type { ImageMotif } from '../../config/images';
 
 /**
  * Bespoke botanical & architectural line plates drawn purely in SVG —
- * used ONLY inside labelled placeholders so no stock imagery is shown.
+ * used when a photograph has not been configured.
  */
-export function PlaceholderArt({
+export function ImageArt({
   motif,
   className = '',
 }: {
-  motif: PlaceholderMotif;
+  motif: ImageMotif;
   className?: string;
 }) {
   const uid = useId().replace(/:/g, '');

@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom';
-import { Check, ExternalLink, MessageSquareQuote, ShieldCheck, Ruler, HeartHandshake } from 'lucide-react';
+import { MessageSquareQuote, ShieldCheck, Ruler, HeartHandshake } from 'lucide-react';
 import { pageMeta } from '../config/site';
 import { aboutContent } from '../config/content';
-import { business, verificationNotes, listingUrls } from '../config/business';
+import { business } from '../config/business';
 import { services } from '../config/services';
 import { serviceAreas } from '../config/serviceAreas';
+import { photographyDisclosure } from '../config/images';
 import { SEO } from '../components/seo/SEO';
 import { PageHero } from '../components/layout/PageHero';
 import { SiteImage } from '../components/ui/SiteImage';
 import { ButtonLink } from '../components/ui/Buttons';
-import { Eyebrow, SourceDetails, Reveal } from '../components/ui/Primitives';
+import { Eyebrow, Reveal } from '../components/ui/Primitives';
 import { CtaSection } from '../components/layout/CtaSection';
 
 export function AboutPage() {
@@ -35,25 +36,13 @@ export function AboutPage() {
 
             <blockquote className="mt-9 border-l-2 border-botanical bg-ivory/70 px-6 py-5 rounded-r-sm">
               <p className="font-serif text-2xl italic text-botanical">“{business.motto}”</p>
-              <footer className="mt-2 text-xs text-[#5B625B]">
-                Motto published on Kingsman Landscaping’s{' '}
-                <a href={listingUrls.yellProfile} target="_blank" rel="noopener noreferrer" className="font-medium text-botanical hover:underline">
-                  Yell
-                </a>{' '}
-                and{' '}
-                <a href={listingUrls.barkProfile} target="_blank" rel="noopener noreferrer" className="font-medium text-botanical hover:underline">
-                  Bark
-                </a>{' '}
-                listings
-              </footer>
+              <footer className="mt-2 text-xs text-[#5B625B]">Kingsman Landscaping</footer>
             </blockquote>
           </div>
 
           <div className="lg:col-span-5">
-            <SiteImage imageKey="aboutTeam" labelMode="tag" badgeText="Demo team photography" />
-            <p className="mt-3 text-xs text-[#5B625B]">
-              Portrait ratio 4:5 · Replace with a photograph of the Kingsman Landscaping team.
-            </p>
+            <SiteImage imageKey="aboutTeam" />
+            <p className="mt-3 text-xs text-[#5B625B]">Our landscaping team</p>
           </div>
         </div>
       </section>
@@ -62,10 +51,8 @@ export function AboutPage() {
       <section className="bg-ivory py-20 sm:py-28" aria-labelledby="our-approach">
         <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="order-2 lg:order-1 lg:col-span-5">
-            <SiteImage imageKey="aboutWorkInProgress" badgeText="Demo work in progress photography" />
-            <p className="mt-3 text-xs text-[#5B625B]">
-              4:3 landscape · Shows landscaping work in progress once uploaded.
-            </p>
+            <SiteImage imageKey="aboutWorkInProgress" />
+            <p className="mt-3 text-xs text-[#5B625B]">Landscaping in progress</p>
           </div>
 
           <div className="order-1 lg:order-2 lg:col-span-7">
@@ -80,14 +67,14 @@ export function AboutPage() {
             </div>
 
             <div className="mt-9 grid gap-4 sm:grid-cols-3">
-              {business.yellHighlights.map((label, i) => {
+              {business.approachHighlights.map((label, i) => {
                 const icons = [Ruler, HeartHandshake, ShieldCheck];
                 const Icon = icons[i % icons.length];
                 return (
                   <div key={label} className="rounded-sm border border-line bg-white p-5">
                     <Icon className="h-6 w-6 text-botanical" strokeWidth={1.25} aria-hidden="true" />
                     <p className="mt-4 font-serif text-xl text-ink">{label}</p>
-                    <p className="mt-1.5 text-[11px] uppercase tracking-[0.14em] text-[#5B625B]">Yell listing highlight</p>
+                    <p className="mt-1.5 text-[11px] uppercase tracking-[0.14em] text-[#5B625B]">Our approach</p>
                   </div>
                 );
               })}
@@ -111,7 +98,7 @@ export function AboutPage() {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-2.5" aria-label="Confirmed services on Yell">
+              <div className="mt-8 flex flex-wrap gap-2.5" aria-label="Our services">
                 {services.map((s) => (
                   <Link
                     key={s.id}
@@ -125,8 +112,8 @@ export function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <SiteImage imageKey="aboutCompleted" badgeText="Demo completed garden photography" />
-              <p className="mt-3 text-xs text-[#5B625B]">Replace with a photograph of a completed garden project.</p>
+              <SiteImage imageKey="aboutCompleted" />
+              <p className="mt-3 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
             </div>
           </div>
         </div>
@@ -154,7 +141,7 @@ export function AboutPage() {
                   Request a Free, No-Obligation Quote
                 </ButtonLink>
                 <ButtonLink to="/projects" variant="outline">
-                  View Project Gallery Layout
+                  View Our Projects
                 </ButtonLink>
               </div>
             </div>
@@ -166,15 +153,7 @@ export function AboutPage() {
                   “We pride ourselves on our commitment to provide a professional service at all times, whilst maintaining the highest quality of work.”
                 </p>
               </div>
-              <a
-                href={listingUrls.yellProfile}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 text-xs font-medium text-botanical hover:underline"
-              >
-                Quoted from Kingsman Landscaping’s business description on Yell
-                <ExternalLink className="h-3 w-3" strokeWidth={1.6} aria-hidden="true" />
-              </a>
+              <p className="mt-6 text-xs font-medium text-botanical">Kingsman Landscaping</p>
             </div>
           </div>
         </div>
@@ -198,26 +177,10 @@ export function AboutPage() {
 
           <div className="lg:col-span-7">
             <ul className="divide-y divide-line rounded-sm border border-line bg-white px-6" aria-label="Areas covered">
-              {serviceAreas.map((area, i) => (
+              {serviceAreas.map((area) => (
                 <li key={area.id} className="flex items-center justify-between gap-4 py-4">
-                  <div className="flex items-center gap-4">
-                    {area.confirmed ? (
-                      <Check className="h-4 w-4 text-botanical" strokeWidth={2} />
-                    ) : (
-                      <span className="w-4 text-center text-xs text-sage">·</span>
-                    )}
-                    <span className={area.confirmed ? 'font-serif text-2xl text-ink' : 'text-xs tracking-[0.12em] text-[#5B625B]'}>
-                      {area.confirmed ? area.name : area.placeholderLabel}
-                    </span>
-                  </div>
-                  {area.confirmed ? (
-                    <span className="text-xs font-medium text-botanical">{area.note}</span>
-                  ) : (
-                    <span className="rounded-sm border border-dashed border-sage px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-[#5B625B]">
-                      Placeholder
-                    </span>
-                  )}
-                  <span className="sr-only">{i}</span>
+                  <span className="font-serif text-2xl text-ink">{area.name}</span>
+                  {area.note && <span className="text-xs font-medium text-botanical">{area.note}</span>}
                 </li>
               ))}
             </ul>
@@ -225,13 +188,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Verification notes for owner */}
-      <section className="bg-paper pb-20" aria-label="Pre-publication information notes">
-        <div className="container-site space-y-4">
-          <SourceDetails title="About the facts on this page — pre-publication checklist" items={verificationNotes} />
-          <SourceDetails title="Where our listing quotes come from" items={a.sourcesSummary} />
-        </div>
-      </section>
 
       <Reveal>
         <CtaSection />

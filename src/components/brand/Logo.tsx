@@ -54,7 +54,7 @@ export function Logo({ variant = 'charcoal', className = '', height }: LogoProps
   );
 }
 
-/** Fine line crown icon echoing the crown outline from the supplied logo. */
+/** Fine line crown icon used alongside the logo. */
 export function CrownMark({ className = '', size = 24 }: { className?: string; size?: number }) {
   return (
     <svg

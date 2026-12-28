@@ -1,35 +1,19 @@
-/**
- * Projects & gallery filter configuration.
- *
- * IMPORTANT: The six entries below are DEMO GALLERY LAYOUTS. Their photography is
- * AI-generated and included only to showcase the design; it is NOT a claim of
- * completed Kingsman Landscaping work. Replace the image slots and details with
- * your own real project stories and photographs before publication.
- *
- * The suggested "Fencing" filter from the brief is intentionally disabled because
- * fencing is not listed among Kingsman Landscaping's services on Yell. Only
- * filters whose `confirmed` flag is true appear publicly. Set confirmed: true
- * ONLY once that category is confirmed by the business.
- */
+/** Projects, gallery categories and filter configuration. */
 
 export type ProjectCategory = 'gardens' | 'patios' | 'driveways' | 'fencing' | 'other';
 
 export interface ProjectFilterDef {
   id: ProjectCategory | 'all';
   label: string;
-  confirmed: boolean;
 }
 
-export const allProjectFilters: ProjectFilterDef[] = [
-  { id: 'all', label: 'All Projects', confirmed: true },
-  { id: 'gardens', label: 'Gardens', confirmed: true }, // Yell: Hard Landscaping / Turfing / Landscapers
-  { id: 'patios', label: 'Patios', confirmed: true }, // Yell: Patios / Patio Design
-  { id: 'driveways', label: 'Driveways', confirmed: true }, // Yell: Paving and Driveways / Block Paving
-  { id: 'fencing', label: 'Fencing', confirmed: false }, // NOT confirmed on supplied Yell service list
-  { id: 'other', label: 'Other', confirmed: true }, // Walling, decking, artificial grass etc.
+export const visibleProjectFilters: ProjectFilterDef[] = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'gardens', label: 'Gardens' },
+  { id: 'patios', label: 'Patios' },
+  { id: 'driveways', label: 'Driveways' },
+  { id: 'other', label: 'Other' },
 ];
-
-export const visibleProjectFilters = allProjectFilters.filter((f) => f.confirmed);
 
 export const projectCategoryLabels: Record<ProjectCategory, string> = {
   gardens: 'Gardens',
@@ -43,16 +27,12 @@ export interface ProjectItem {
   id: string;
   number: string;
   title: string;
-  /** True until real photographs and details from a completed project are added. */
-  isPlaceholder: true;
   categories: ProjectCategory[];
   serviceSlugs: string[];
   summary: string;
-  /** Up to several photographs per project — all defined centrally in images.ts */
   imageKeys: string[];
   beforeKey: string;
   afterKey: string;
-  locationNote: string;
 }
 
 export const projects: ProjectItem[] = [
@@ -60,80 +40,66 @@ export const projects: ProjectItem[] = [
     id: 'project-01',
     number: '01',
     title: 'Garden Transformation',
-    isPlaceholder: true,
     categories: ['gardens'],
     serviceSlugs: ['hard-landscaping', 'turfing'],
-    summary: 'Demo garden transformation gallery — replace with your own project story and photographs.',
+    summary: 'Garden transformations with carefully planned planting and hard landscaping.',
     imageKeys: ['project01Main', 'project01Detail', 'project01Wide'],
     beforeKey: 'project01Before',
     afterKey: 'project01After',
-    locationNote: '[ADD PROJECT LOCATION]',
   },
   {
     id: 'project-02',
     number: '02',
     title: 'Patio Installation',
-    isPlaceholder: true,
     categories: ['patios'],
     serviceSlugs: ['patios'],
-    summary: 'Demo patio design gallery — replace with your own project story and photographs.',
+    summary: 'Patio installations designed around your space and garden.',
     imageKeys: ['project02Main', 'project02Detail', 'project02Wide'],
     beforeKey: 'project02Before',
     afterKey: 'project02After',
-    locationNote: '[ADD PROJECT LOCATION]',
   },
   {
     id: 'project-03',
     number: '03',
     title: 'Driveway Project',
-    isPlaceholder: true,
     categories: ['driveways'],
     serviceSlugs: ['paving-driveways', 'block-paving'],
-    summary: 'Demo paving and driveway gallery — add your own photographs and materials used.',
+    summary: 'Paving and driveways with durable finishes and considered detailing.',
     imageKeys: ['project03Main', 'project03Detail', 'project03Wide'],
     beforeKey: 'project03Before',
     afterKey: 'project03After',
-    locationNote: '[ADD PROJECT LOCATION]',
   },
   {
     id: 'project-04',
     number: '04',
     title: 'Garden Landscaping',
-    isPlaceholder: true,
     categories: ['gardens'],
     serviceSlugs: ['hard-landscaping', 'turfing'],
-    summary: 'Demo lawn and garden landscaping gallery — replace with your own project photographs.',
+    summary: 'Lawn and garden landscaping shaped around the way you use your space.',
     imageKeys: ['project04Main', 'project04Detail', 'project04Wide'],
     beforeKey: 'project04Before',
     afterKey: 'project04After',
-    locationNote: '[ADD PROJECT LOCATION]',
   },
   {
     id: 'project-05',
     number: '05',
-    // Brief suggested "Fencing Installation" as an example; replaced with a verified Yell service
-    // (Garden Walling) so no unconfirmed service is implied. Edit title freely once confirmed.
     title: 'Garden Walling & Structure',
-    isPlaceholder: true,
     categories: ['other', 'gardens'],
     serviceSlugs: ['garden-walling', 'hard-landscaping'],
-    summary: 'Demo garden walling gallery — replace with your own project photography (Yell-listed service).',
+    summary: 'Garden walling and structures that add shape, texture and character.',
     imageKeys: ['project05Main', 'project05Detail', 'project05Wide'],
     beforeKey: 'project05Before',
     afterKey: 'project05After',
-    locationNote: '[ADD PROJECT LOCATION]',
   },
   {
     id: 'project-06',
     number: '06',
     title: 'Complete Garden Renovation',
-    isPlaceholder: true,
     categories: ['gardens', 'other'],
     serviceSlugs: ['hard-landscaping', 'patios', 'turfing'],
-    summary: 'Demo multi-feature garden gallery — replace with your own hard landscaping and lawn photographs.',
+    summary: 'Complete garden renovations bringing together hard landscaping, lawns and planting.',
     imageKeys: ['project06Main', 'project06Detail', 'project06Wide'],
     beforeKey: 'project06Before',
     afterKey: 'project06After',
-    locationNote: '[ADD PROJECT LOCATION]',
   },
 ];

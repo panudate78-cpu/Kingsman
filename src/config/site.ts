@@ -1,12 +1,7 @@
-/**
- * Central site, navigation and SEO configuration.
- * Set `siteUrl` to the confirmed production domain (e.g. "https://www.example.co.uk")
- * once the domain has been confirmed — do not invent one.
- */
+/** Central site, navigation and SEO configuration. */
 
 export const siteConfig = {
   name: 'Kingsman Landscaping',
-  // Confirmed production domain supplied by the owner.
   siteUrl: 'https://kingsmanlandscaping.co.uk',
   locale: 'en_GB',
   country: 'GB',
@@ -54,19 +49,19 @@ export const pageMeta: Record<string, PageMeta> = {
     path: '/services',
     title: 'Landscaping Services in Kingston | Kingsman Landscaping',
     description:
-      'Explore Yell-listed services from Kingsman Landscaping in Kingston, Surrey: patios, hard landscaping, driveways, block paving, decking and turfing.',
+      'Explore landscaping services from Kingsman Landscaping in Kingston, Surrey: patios, hard landscaping, driveways, block paving, decking and turfing.',
   },
   projects: {
     path: '/projects',
     title: 'Our Landscaping Projects | Kingsman Landscaping, Kingston',
     description:
-      'Explore garden, patio and driveway gallery layouts and before-and-after comparisons from Kingsman Landscaping in Kingston, Surrey.',
+      'Explore garden, patio and driveway galleries and before-and-after comparisons from Kingsman Landscaping in Kingston, Surrey.',
   },
   reviews: {
     path: '/reviews',
     title: 'Customer Reviews | Kingsman Landscaping, Kingston',
     description:
-      'Read review texts attributed to Kingsman Landscaping on Bark, see our verified 0-rating Yell status and links to our official listings.',
+      'Read customer reviews from Kingsman Landscaping in Kingston, Surrey and find out more about our landscaping service.',
   },
   contact: {
     path: '/contact',

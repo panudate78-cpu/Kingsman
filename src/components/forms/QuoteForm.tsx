@@ -264,9 +264,7 @@ export function QuoteForm() {
       'Project Description:',
       values.projectDescription.trim(),
       '',
-      `Photos selected: ${
-        files.length ? files.map((f) => f.name).join(', ') + ' (attach these manually)' : 'None selected'
-      }`,
+      `Photos selected: ${files.length ? files.map((f) => f.name).join(', ') : 'None selected'}`,
       `Consent given: Yes (${new Date().toLocaleDateString('en-GB')})`,
     ];
     return lines.join('\n');
@@ -304,7 +302,7 @@ export function QuoteForm() {
       return;
     }
 
-    // Honeypot (bots) — silently discard without pretending to send
+    // Honeypot field
     if (honeypot.trim().length > 0) {
       setStatus({ type: 'idle' });
       return;
@@ -329,7 +327,7 @@ export function QuoteForm() {
     }
 
     if (!deliveryConnected) {
-      // Honest state: DO NOT pretend an enquiry has been sent.
+      // Ask the customer to use a direct contact option.
       setStatus({ type: 'validated-not-sent' });
       window.setTimeout(() => {
         summaryRef.current?.focus();
@@ -338,7 +336,7 @@ export function QuoteForm() {
       return;
     }
 
-    // Genuine delivery path when an endpoint is configured in business.enquiry.endpoint
+    // Submit to the configured enquiry endpoint.
     setSending(true);
     try {
       const fd = new FormData();
@@ -371,7 +369,7 @@ export function QuoteForm() {
     } catch {
       setStatus({
         type: 'send-error',
-        message: `Sorry — your enquiry could not be sent right now. Please try again shortly, call ${business.phone}, or message us directly via Yell or Bark below.`,
+        message: `Sorry — your enquiry could not be sent right now. Please try again shortly or call ${business.phone}.`,
       });
     } finally {
       setSending(false);
@@ -428,44 +426,6 @@ export function QuoteForm() {
 
   return (
     <div>
-      {/* Integration status banner */}
-      <div
-        className={`mb-8 rounded-sm border p-5 ${
-          deliveryConnected
-            ? 'border-sage bg-ivory text-ink'
-            : 'border-botanical/35 bg-[#F3F2EC] text-ink'
-        }`}
-        role="note"
-      >
-        <div className="flex items-start gap-3">
-          {deliveryConnected ? (
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-botanical" strokeWidth={1.6} />
-          ) : (
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-botanical" strokeWidth={1.6} />
-          )}
-          <div>
-            <p className="text-sm font-semibold text-ink">
-              {deliveryConnected
-                ? 'Online form delivery is configured'
-                : 'Setup required before publication — online delivery is not connected yet'}
-            </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#3F473F] sm:text-sm">
-              {deliveryConnected
-                ? 'Your details will be submitted securely to the configured enquiry endpoint.'
-                : 'This website does not pretend to email you. Until a backend or email delivery service is connected, submitting validates your details and offers direct ways to contact the team (phone, Yell, Bark) plus a copy/download of your message.'}
-            </p>
-            {!deliveryConnected && (
-              <p className="mt-2.5 text-xs text-[#4E554E]">
-                For the site owner: connect <code className="rounded bg-white px-1.5 py-0.5 text-[11px]">VITE_ENQUIRY_ENDPOINT</code>{' '}
-                (or <code className="rounded bg-white px-1.5 py-0.5 text-[11px]">business.enquiry.endpoint</code> in{' '}
-                <code className="rounded bg-white px-1.5 py-0.5 text-[11px]">src/config/business.ts</code>) with server-side
-                spam protection and rate limiting.
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-
       {/* Outcome panels */}
       <div ref={summaryRef} tabIndex={-1} className="scroll-mt-32 outline-none">
         {status.type === 'validated-not-sent' && (
@@ -473,11 +433,9 @@ export function QuoteForm() {
             <div className="flex items-start gap-3.5">
               <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-botanical" strokeWidth={1.5} />
               <div>
-                <h3 className="font-serif text-2xl text-ink sm:text-3xl">Form validated — not sent yet</h3>
+                <h3 className="font-serif text-2xl text-ink sm:text-3xl">Thanks — please contact us to complete your enquiry</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#3F473F]">
-                  Your details passed validation, but <strong>no enquiry has been sent or emailed</strong> because an
-                  email delivery service has not yet been connected to this website. To get in touch with Kingsman
-                  Landscaping right now, use one of these verified channels:
+                  Your details have been checked. Call Kingsman Landscaping or choose one of the contact options below to complete your enquiry.
                 </p>
               </div>
             </div>
@@ -497,7 +455,7 @@ export function QuoteForm() {
             </div>
 
             <div className="mt-6 rounded-sm border border-line bg-ivory/70 p-4">
-              <p className="text-xs font-medium text-ink">Keep a copy of what you wrote to paste into Yell or Bark:</p>
+              <p className="text-xs font-medium text-ink">Copy or download your enquiry details:</p>
               <div className="mt-3 flex flex-wrap gap-2.5">
                 <Button type="button" variant="outline" onClick={handleCopy} className="min-h-[40px] px-4 py-2 text-xs">
                   <span className="inline-flex items-center gap-1.5">
@@ -529,13 +487,6 @@ export function QuoteForm() {
                   {summaryText}
                 </pre>
               </details>
-
-              {files.length > 0 && (
-                <p className="mt-3 text-xs text-[#5B625B]">
-                  Selected photo files are not uploaded anywhere while delivery is offline. Please attach them directly
-                  in your Yell or Bark message: {files.map((f) => f.name).join(', ')}.
-                </p>
-              )}
             </div>
           </div>
         )}
@@ -547,7 +498,7 @@ export function QuoteForm() {
               <div>
                 <h3 className="font-serif text-2xl text-ink">Thank you — your enquiry has been sent</h3>
                 <p className="mt-2 text-sm text-[#3F473F]">
-                  Your enquiry and any attached photographs were submitted to the configured delivery service.
+                  Thank you. Your enquiry and any attached photographs have been received.
                 </p>
               </div>
             </div>
@@ -743,7 +694,6 @@ export function QuoteForm() {
               ))}
               <option value="general">General landscaping enquiry / Not sure yet</option>
             </select>
-            <p className="mt-1.5 text-[11px] text-[#5B625B]">Dropdown options match services confirmed on Kingsman Landscaping’s Yell listing.</p>
             {renderError('serviceRequired')}
           </div>
 
@@ -947,12 +897,12 @@ export function QuoteForm() {
 
       {/* Alternative direct links below form */}
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#5B625B]">
-        <span>Prefer to contact us directly on a review platform?</span>
+        <span>Prefer to contact us directly?</span>
         <a href={listingUrls.barkProfile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-botanical hover:underline">
-          Bark profile <ExternalLink className="h-3 w-3" />
+          Bark <ExternalLink className="h-3 w-3" />
         </a>
         <a href={listingUrls.yellProfile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-botanical hover:underline">
-          Yell listing <ExternalLink className="h-3 w-3" />
+          Yell <ExternalLink className="h-3 w-3" />
         </a>
       </div>
     </div>

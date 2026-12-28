@@ -3,14 +3,15 @@ import { Check, Phone, ArrowRight, Sprout } from 'lucide-react';
 import { pageMeta } from '../config/site';
 import { homeContent } from '../config/content';
 import { business } from '../config/business';
+import { photographyDisclosure } from '../config/images';
 import { services } from '../config/services';
-import { verifiedBarkReviews, reviewSources } from '../config/reviews';
+import { customerReviews, reviewProfiles } from '../config/reviews';
 import { usePrefersReducedMotion } from '../hooks/useMotion';
 import { SEO } from '../components/seo/SEO';
 import { Logo } from '../components/brand/Logo';
 import { SiteImage } from '../components/ui/SiteImage';
 import { ButtonLink, TextLink } from '../components/ui/Buttons';
-import { Eyebrow, RevealWords, SourceDetails } from '../components/ui/Primitives';
+import { Eyebrow, RevealWords } from '../components/ui/Primitives';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { ReviewCard } from '../components/cards/ReviewCard';
 import { ProjectsShowcase } from '../components/sections/ProjectsShowcase';
@@ -145,14 +146,13 @@ export function HomePage() {
                 </span>
               </div>
               <p className="mt-3 text-xs text-[#5B625B]">
-                Quoted from Kingsman Landscaping’s Yell and Bark listings ·{' '}
                 <a href={business.phoneHref} className="inline-flex items-center gap-1 font-medium text-botanical hover:underline">
                   <Phone className="h-3 w-3" /> {business.phone}
                 </a>
               </p>
             </div>
 
-            {/* Right column — large hero photography placeholder plate */}
+            {/* Right column — hero photography */}
             <div className="relative lg:col-span-6">
               <div className="relative mx-auto max-w-xl lg:max-w-none">
                 {/* Offset botanical frame */}
@@ -161,8 +161,6 @@ export function HomePage() {
                 <SiteImage
                   imageKey="heroMain"
                   priority
-                  labelMode="full"
-                  badgeText="Demo photography · 4:3"
                   className="shadow-[0_26px_50px_-38px_rgba(36,40,36,0.35)]"
                 />
 
@@ -194,6 +192,7 @@ export function HomePage() {
                   <span className="italic font-serif text-sm text-botanical">{hero.plateCaption}</span>
                   <span className="font-medium tracking-[0.12em] uppercase text-[10px]">{business.locationShort}</span>
                 </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
               </div>
             </div>
           </div>
@@ -210,10 +209,8 @@ export function HomePage() {
             </h2>
 
             <div className="mt-9 relative">
-              <SiteImage imageKey="introWork" badgeText="Demo work photography" />
-              <p className="mt-3 text-xs text-[#5B625B]">
-                Demo photo — replace with your own work in progress or completed garden photograph.
-              </p>
+              <SiteImage imageKey="introWork" />
+              <p className="mt-3 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
             </div>
 
             <div className="mt-8">
@@ -233,26 +230,17 @@ export function HomePage() {
 
             <p className="mt-9 max-w-2xl text-base leading-relaxed text-[#3F473F] sm:text-lg">{intro.supporting}</p>
 
-            {/* Verified Yell "Why Choose Us" bullets */}
+            {/* Our approach highlights */}
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
-              {business.yellHighlights.map((item, i) => (
+              {business.approachHighlights.map((item, i) => (
                 <div key={item} className="rounded-sm border border-line bg-white p-5">
                   <span className="font-serif text-lg italic text-sage">0{i + 1}</span>
                   <p className="mt-2 font-serif text-xl leading-tight text-ink">{item}</p>
-                  <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-botanical">Listed on Yell</p>
+                  <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-botanical">Our approach</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-10 rounded-sm border border-line bg-paper p-5">
-              <SourceDetails title="About this introduction">
-                <p>
-                  The statement above is your brief’s introduction copy. Highlights (“{business.yellHighlights.join('”, “')}”)
-                  are quoted directly from the <strong>Why Choose Us</strong> section of Kingsman Landscaping’s Yell listing.
-                  A specific years-of-experience figure has been left out because Yell and Bark state different figures (14 vs 20 years).
-                </p>
-              </SourceDetails>
-            </div>
           </div>
         </div>
       </section>
@@ -268,17 +256,7 @@ export function HomePage() {
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#3F473F] sm:text-lg">{svc.intro}</p>
             </div>
-            <p className="text-xs text-[#5B625B] sm:text-sm">
-              {svc.provenanceNote}{' '}
-              <a
-                href={business.servicesSourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-botanical underline underline-offset-4"
-              >
-                View source
-              </a>
-            </p>
+
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -318,27 +296,22 @@ export function HomePage() {
               <p className="mt-4 text-base leading-relaxed text-[#3F473F]">{testimonials.intro}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink to={reviewSources.bark.profileUrl} external variant="outline">
+              <ButtonLink to={reviewProfiles.bark.profileUrl} external variant="outline">
                 View on Bark
               </ButtonLink>
-              <ButtonLink to={reviewSources.yell.profileUrl} external variant="outline">
+              <ButtonLink to={reviewProfiles.yell.profileUrl} external variant="outline">
                 View on Yell
               </ButtonLink>
             </div>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {verifiedBarkReviews.slice(0, 3).map((review) => (
+            {customerReviews.slice(0, 3).map((review) => (
               <ReviewCard key={review.id} item={review} />
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col justify-between gap-4 rounded-sm border border-sage/40 bg-paper p-5 text-xs leading-relaxed text-[#3F473F] sm:flex-row sm:items-center sm:px-6">
-            <p className="max-w-3xl">
-              <strong>Honest sourcing:</strong> Review texts above are reproduced verbatim from Bark’s indexed listings
-              for Kingsman Landscaping (linked on each card). Star ratings and dates are omitted because they could not be
-              confirmed on the live profile. Yell currently lists <strong>{reviewSources.yell.verifiedStatusText}</strong>.
-            </p>
+          <div className="mt-8 flex justify-end">
             <TextLink to="/reviews">Read all reviews</TextLink>
           </div>
         </div>
@@ -355,13 +328,13 @@ export function HomePage() {
               <Sprout className="h-8 w-8 shrink-0 text-botanical" strokeWidth={1.2} aria-hidden="true" />
               <div>
                 <p className="font-serif text-2xl text-ink">“{business.motto}”</p>
-                <p className="text-xs text-[#5B625B]">Motto used on Kingsman Landscaping’s Yell and Bark listings</p>
+                <p className="text-xs text-[#5B625B]">Kingsman Landscaping · Kingston, Surrey</p>
               </div>
             </div>
             <div className="flex items-center gap-5">
               <Logo variant="original" height={62} className="rounded-sm" />
               <div className="hidden sm:block">
-                <p className="text-xs font-medium text-ink">Original logo lockup</p>
+                <p className="text-xs font-medium text-ink">Kingsman Landscaping</p>
                 <Link to="/about" className="mt-0.5 inline-flex items-center gap-1 text-xs text-botanical hover:underline">
                   More about Kingsman <ArrowRight className="h-3 w-3" />
                 </Link>
