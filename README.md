@@ -19,7 +19,7 @@ The production build uses `vite-plugin-singlefile` and `BrowserRouter` for clean
 | Business details, contact information, hours and form settings | `src/config/business.ts` |
 | Photography and image slots | `src/config/images.ts` |
 | Services | `src/config/services.ts` |
-| Projects, galleries and comparison images | `src/config/projects.ts` |
+| Projects and galleries | `src/config/projects.ts` |
 | Customer reviews and profile links | `src/config/reviews.ts` |
 | Service areas | `src/config/serviceAreas.ts` |
 | Homepage and About page copy | `src/config/content.ts` |
@@ -31,7 +31,7 @@ The colour palette is defined in `src/index.css` under `@theme`.
 
 The current photography is imported from `src/assets/photos/` and registered centrally in `src/config/images.ts`. Replace the imported files or update the relevant `src`, `webp`, `avif`, `srcSet` and `alt` values to change a photograph without redesigning the page.
 
-Recommended image ratios are 4:3 for most photography, 4:5 for portrait images and 16:10 for before-and-after comparisons. Use descriptive alt text for the final photograph.
+Recommended image ratios are 4:3 for most photography and 4:5 for portrait images. Use descriptive alt text for the final photograph.
 
 ## Enquiries
 

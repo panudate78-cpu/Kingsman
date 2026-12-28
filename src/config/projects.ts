@@ -31,8 +31,6 @@ export interface ProjectItem {
   serviceSlugs: string[];
   summary: string;
   imageKeys: string[];
-  beforeKey: string;
-  afterKey: string;
 }
 
 export const projects: ProjectItem[] = [
@@ -44,8 +42,6 @@ export const projects: ProjectItem[] = [
     serviceSlugs: ['hard-landscaping', 'turfing'],
     summary: 'Garden transformations with carefully planned planting and hard landscaping.',
     imageKeys: ['project01Main', 'project01Detail', 'project01Wide'],
-    beforeKey: 'project01Before',
-    afterKey: 'project01After',
   },
   {
     id: 'project-02',
@@ -55,8 +51,6 @@ export const projects: ProjectItem[] = [
     serviceSlugs: ['patios'],
     summary: 'Patio installations designed around your space and garden.',
     imageKeys: ['project02Main', 'project02Detail', 'project02Wide'],
-    beforeKey: 'project02Before',
-    afterKey: 'project02After',
   },
   {
     id: 'project-03',
@@ -66,8 +60,6 @@ export const projects: ProjectItem[] = [
     serviceSlugs: ['paving-driveways', 'block-paving'],
     summary: 'Paving and driveways with durable finishes and considered detailing.',
     imageKeys: ['project03Main', 'project03Detail', 'project03Wide'],
-    beforeKey: 'project03Before',
-    afterKey: 'project03After',
   },
   {
     id: 'project-04',
@@ -77,8 +69,6 @@ export const projects: ProjectItem[] = [
     serviceSlugs: ['hard-landscaping', 'turfing'],
     summary: 'Lawn and garden landscaping shaped around the way you use your space.',
     imageKeys: ['project04Main', 'project04Detail', 'project04Wide'],
-    beforeKey: 'project04Before',
-    afterKey: 'project04After',
   },
   {
     id: 'project-05',
@@ -88,8 +78,6 @@ export const projects: ProjectItem[] = [
     serviceSlugs: ['garden-walling', 'hard-landscaping'],
     summary: 'Garden walling and structures that add shape, texture and character.',
     imageKeys: ['project05Main', 'project05Detail', 'project05Wide'],
-    beforeKey: 'project05Before',
-    afterKey: 'project05After',
   },
   {
     id: 'project-06',
@@ -99,7 +87,5 @@ export const projects: ProjectItem[] = [
     serviceSlugs: ['hard-landscaping', 'patios', 'turfing'],
     summary: 'Complete garden renovations bringing together hard landscaping, lawns and planting.',
     imageKeys: ['project06Main', 'project06Detail', 'project06Wide'],
-    beforeKey: 'project06Before',
-    afterKey: 'project06After',
   },
 ];
