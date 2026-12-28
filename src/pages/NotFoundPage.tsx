@@ -9,6 +9,7 @@ export function NotFoundPage() {
         title="Page Not Found | Kingsman Landscaping"
         description="The page you are looking for could not be found. Return to Kingsman Landscaping in Kingston, Surrey."
         path="/404"
+        robots="noindex, follow"
       />
       <PageHero
         eyebrow="404"
