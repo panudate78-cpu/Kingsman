@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
 import { mainNav } from '../../config/site';
 import { business } from '../../config/business';
-import { Logo } from '../brand/Logo';
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -49,7 +48,17 @@ export function Header() {
               aria-label="Kingsman Landscaping — Home"
               className="flex items-center rounded-sm py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-botanical"
             >
-              <Logo variant="charcoal" className="h-[52px] sm:h-[64px]" />
+              <video
+                src="/Header-logo.mp4"
+                className="block h-[56px] w-[131px] shrink-0 object-contain sm:h-[68px] sm:w-[159px]"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                role="img"
+                aria-label="Kingsman Landscaping"
+              />
             </Link>
             {location.pathname === '/' && (
               <p className="mt-1 text-[10px] font-medium tracking-[0.08em] text-botanical">{business.motto}</p>
