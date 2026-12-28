@@ -37,19 +37,24 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-[80] bg-paper/96 backdrop-blur-md transition-shadow duration-300 ${
+      className={`fixed inset-x-0 top-0 z-[80] bg-paper/96 backdrop-blur-md transition-shadow duration-300 lg:sticky lg:inset-x-auto ${
         scrolled ? 'shadow-[0_8px_28px_-24px_rgba(36,40,36,0.35)]' : ''
       }`}
     >
       <div className="container-site">
         <div className="flex h-20 items-center justify-between gap-4 sm:h-24 lg:h-[92px]">
-          <Link
-            to="/"
-            aria-label="Kingsman Landscaping — Home"
-            className="flex shrink-0 items-center rounded-sm py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-botanical"
-          >
-            <Logo variant="charcoal" className="h-[52px] sm:h-[64px]" />
-          </Link>
+          <div className="flex shrink-0 flex-col items-start">
+            <Link
+              to="/"
+              aria-label="Kingsman Landscaping — Home"
+              className="flex items-center rounded-sm py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-botanical"
+            >
+              <Logo variant="charcoal" className="h-[52px] sm:h-[64px]" />
+            </Link>
+            {location.pathname === '/' && (
+              <p className="mt-1 text-[10px] font-medium tracking-[0.08em] text-botanical">{business.motto}</p>
+            )}
+          </div>
 
           <nav aria-label="Main navigation" className="hidden lg:block">
             <ul className="flex items-center gap-5 xl:gap-8">
@@ -107,7 +112,7 @@ export function Header() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="absolute inset-x-0 top-full max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-line bg-paper shadow-[0_24px_40px_-20px_rgba(36,40,36,0.2)] sm:max-h-[calc(100vh-6rem)] lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-line bg-paper shadow-[0_24px_40px_-20px_rgba(36,40,36,0.2)] sm:max-h-[calc(100dvh-6rem)] lg:hidden"
           role="region"
           aria-label="Mobile navigation"
         >

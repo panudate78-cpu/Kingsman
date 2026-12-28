@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { CookieBanner } from './components/layout/CookieBanner';
@@ -22,6 +22,20 @@ function ScrollManager() {
   return null;
 }
 
+function LegacyHashRedirect() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Preserve old /#/... bookmarks when moving to clean History API URLs.
+    if (location.hash.startsWith('#/')) {
+      navigate(location.hash.slice(1), { replace: true });
+    }
+  }, [location.hash, navigate]);
+
+  return null;
+}
+
 function AppShell() {
   const skipToMain = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -41,9 +55,10 @@ function AppShell() {
       >
         Skip to main content
       </a>
+      <LegacyHashRedirect />
       <ScrollManager />
       <Header />
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+      <main id="main" tabIndex={-1} className="flex-1 pt-20 outline-none sm:pt-24 lg:pt-0">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -65,9 +80,9 @@ function AppShell() {
 
 export function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <AppShell />
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 

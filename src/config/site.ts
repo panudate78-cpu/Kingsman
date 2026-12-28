@@ -32,6 +32,20 @@ export interface PageMeta {
   description: string;
 }
 
+export interface ServiceSeoInput {
+  slug: string;
+  title: string;
+  shortDescription: string;
+}
+
+export function getServicePageMeta(service: ServiceSeoInput): PageMeta {
+  return {
+    path: `/services/${service.slug}`,
+    title: `${service.title} in Kingston, Surrey | Kingsman Landscaping`,
+    description: `${service.shortDescription} Free, no-obligation quotes in Kingston, Surrey.`,
+  };
+}
+
 export const pageMeta: Record<string, PageMeta> = {
   home: {
     path: '/',

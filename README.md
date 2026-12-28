@@ -10,7 +10,7 @@ npm run dev
 npm run build
 ```
 
-The production build uses `vite-plugin-singlefile` and `HashRouter`, so the generated `dist/index.html` can be served without route rewrites. For clean URLs on a static host, switch to `BrowserRouter` and configure the host to serve `index.html` for application routes.
+The production build uses `vite-plugin-singlefile` and `BrowserRouter` for clean, crawlable URLs. Vercel uses the SPA fallback in `vercel.json` to serve `index.html` for application routes; other static hosts need an equivalent fallback to `index.html`.
 
 ## Content configuration
 
@@ -41,4 +41,4 @@ Recommended image ratios are 4:3 for most photography, 4:5 for portrait images a
 
 ## SEO and legal pages
 
-Page metadata is managed in `src/config/site.ts` and `src/components/seo/SEO.tsx`. The production domain is `https://kingsmanlandscaping.co.uk`; `public/sitemap.xml` and `public/robots.txt` use the same domain. Privacy and cookie content lives in `src/pages/LegalPages.tsx`.
+Page metadata is managed in `src/config/site.ts` and `src/components/seo/SEO.tsx`. Each page has a unique title, description, canonical URL, Open Graph and Twitter metadata, plus LocalBusiness, WebSite and relevant breadcrumb or service structured data. Service-detail metadata is generated from `src/config/services.ts`. The production domain is `https://kingsmanlandscaping.co.uk`; `public/sitemap.xml` includes the main pages and every service-detail URL, and `public/robots.txt` points to it. The 404 page is marked `noindex`. Privacy and cookie content lives in `src/pages/LegalPages.tsx`.

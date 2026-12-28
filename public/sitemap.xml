@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kingsmanlandscaping.co.uk/</loc><priority>1.0</priority></url>
-  <url><loc>https://kingsmanlandscaping.co.uk/about</loc><priority>0.8</priority></url>
-  <url><loc>https://kingsmanlandscaping.co.uk/services</loc><priority>0.9</priority></url>
-  <url><loc>https://kingsmanlandscaping.co.uk/projects</loc><priority>0.8</priority></url>
-  <url><loc>https://kingsmanlandscaping.co.uk/reviews</loc><priority>0.7</priority></url>
-  <url><loc>https://kingsmanlandscaping.co.uk/contact</loc><priority>0.9</priority></url>
-  <url><loc>https://kingsmanlandscaping.co.uk/privacy-policy</loc><priority>0.3</priority></url>
-  <url><loc>https://kingsmanlandscaping.co.uk/cookie-policy</loc><priority>0.3</priority></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/about</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services/patios</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services/hard-landscaping</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services/paving-driveways</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services/block-paving</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services/garden-walling</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services/decking</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services/turfing</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/services/artificial-grass</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/projects</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/reviews</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/contact</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/privacy-policy</loc></url>
+  <url><loc>https://kingsmanlandscaping.co.uk/cookie-policy</loc></url>
 </urlset>
