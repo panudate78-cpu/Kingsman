@@ -5,7 +5,6 @@ import { aboutContent } from '../config/content';
 import { business } from '../config/business';
 import { services } from '../config/services';
 import { serviceAreas } from '../config/serviceAreas';
-import { photographyDisclosure } from '../config/images';
 import { SEO } from '../components/seo/SEO';
 import { PageHero } from '../components/layout/PageHero';
 import { SiteImage } from '../components/ui/SiteImage';
@@ -113,7 +112,6 @@ export function AboutPage() {
 
             <div className="lg:col-span-5">
               <SiteImage imageKey="aboutCompleted" />
-              <p className="mt-3 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
             </div>
           </div>
         </div>

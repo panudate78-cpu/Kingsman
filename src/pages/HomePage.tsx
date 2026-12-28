@@ -3,7 +3,6 @@ import { Check, Phone, ArrowRight, Sprout } from 'lucide-react';
 import { pageMeta } from '../config/site';
 import { homeContent } from '../config/content';
 import { business } from '../config/business';
-import { photographyDisclosure } from '../config/images';
 import { services } from '../config/services';
 import { customerReviews, reviewProfiles } from '../config/reviews';
 import { usePrefersReducedMotion } from '../hooks/useMotion';
@@ -192,7 +191,6 @@ export function HomePage() {
                   <span className="italic font-serif text-sm text-botanical">{hero.plateCaption}</span>
                   <span className="font-medium tracking-[0.12em] uppercase text-[10px]">{business.locationShort}</span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
               </div>
             </div>
           </div>
@@ -210,7 +208,6 @@ export function HomePage() {
 
             <div className="mt-9 relative">
               <SiteImage imageKey="introWork" />
-              <p className="mt-3 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
             </div>
 
             <div className="mt-8">

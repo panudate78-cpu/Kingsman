@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MoveDown } from 'lucide-react';
 import { projects as defaultProjects, type ProjectItem } from '../../config/projects';
-import { photographyDisclosure } from '../../config/images';
 import { homeContent } from '../../config/content';
 import { clamp, easeInOutCubic, usePrefersReducedMotion } from '../../hooks/useMotion';
 import { SectionHeading } from '../ui/Primitives';
@@ -124,7 +123,6 @@ export function ProjectsShowcase({ list = defaultProjects }: { list?: ProjectIte
             </span>
           )}
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
       </div>
 
       {curtainEnabled ? (

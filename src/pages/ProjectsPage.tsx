@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Columns2 } from 'lucide-react';
 import { pageMeta } from '../config/site';
 import { projects, visibleProjectFilters, type ProjectCategory, type ProjectItem } from '../config/projects';
-import { photographyDisclosure } from '../config/images';
 import { SEO } from '../components/seo/SEO';
 import { PageHero } from '../components/layout/PageHero';
 import { ProjectCard } from '../components/cards/ProjectCard';
@@ -79,7 +78,6 @@ export function ProjectsPage() {
             ))}
           </div>
 
-          <p className="mt-5 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
 
           {filtered.length === 0 && (
             <div className="mt-8 rounded-sm border border-line bg-white p-10 text-center">
