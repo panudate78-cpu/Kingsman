@@ -69,7 +69,7 @@ export const pageMeta: Record<string, PageMeta> = {
     path: '/projects',
     title: 'Our Landscaping Projects | Kingsman Landscaping, Kingston',
     description:
-      'Explore garden, patio and driveway galleries and before-and-after comparisons from Kingsman Landscaping in Kingston, Surrey.',
+      'Explore garden, patio and driveway galleries from Kingsman Landscaping in Kingston, Surrey.',
   },
   reviews: {
     path: '/reviews',

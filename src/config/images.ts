@@ -10,16 +10,6 @@ import serviceArtificialGrass from '../assets/photos/service-artificial-grass.jp
 import serviceHardLandscaping from '../assets/photos/service-hard-landscaping.jpg';
 import team from '../assets/photos/team.jpg';
 import workInProgress from '../assets/photos/work-in-progress.jpg';
-import project01Before from '../assets/photos/project01-before.jpg';
-import project01After from '../assets/photos/project01-after.jpg';
-import project02Before from '../assets/photos/project02-before.jpg';
-import project02After from '../assets/photos/project02-after.jpg';
-import project03Before from '../assets/photos/project03-before.jpg';
-import project03After from '../assets/photos/project03-after.jpg';
-import project04Before from '../assets/photos/project04-before.jpg';
-import project04After from '../assets/photos/project04-after.jpg';
-import project05Before from '../assets/photos/project05-before.jpg';
-import project05After from '../assets/photos/project05-after.jpg';
 
 export type ImageMotif =
   | 'garden'
@@ -31,9 +21,7 @@ export type ImageMotif =
   | 'artificial-grass'
   | 'hard-landscaping'
   | 'team'
-  | 'in-progress'
-  | 'before'
-  | 'after';
+  | 'in-progress';
 
 export interface ImageAsset {
   src: string;
@@ -71,29 +59,20 @@ export const imageRegistry = {
 };
 
 const projectPhotos: Record<string, { main: string; detail: string; wide: string }> = {
-  project01: { main: heroGarden, detail: servicePatio, wide: project01After },
-  project02: { main: servicePatio, detail: serviceWalling, wide: project02After },
-  project03: { main: serviceDriveway, detail: serviceDriveway, wide: project03After },
-  project04: { main: serviceTurf, detail: serviceArtificialGrass, wide: project04After },
-  project05: { main: serviceWalling, detail: servicePatio, wide: project05After },
+  project01: { main: heroGarden, detail: servicePatio, wide: serviceTurf },
+  project02: { main: servicePatio, detail: serviceWalling, wide: serviceDecking },
+  project03: { main: serviceDriveway, detail: serviceDriveway, wide: serviceHardLandscaping },
+  project04: { main: serviceTurf, detail: serviceArtificialGrass, wide: heroGarden },
+  project05: { main: serviceWalling, detail: servicePatio, wide: serviceHardLandscaping },
   project06: { main: serviceHardLandscaping, detail: serviceDecking, wide: heroGarden },
-};
-
-const projectComparisonPhotos: Record<string, { before: string; after: string }> = {
-  project01: { before: project01Before, after: project01After },
-  project02: { before: project02Before, after: project02After },
-  project03: { before: project03Before, after: project03After },
-  project04: { before: project04Before, after: project04After },
-  project05: { before: project05Before, after: project05After },
-  project06: { before: workInProgress, after: heroGarden },
 };
 
 const projectImageMap: Record<string, { mainMotif: ImageMotif; detailMotif: ImageMotif; wideMotif: ImageMotif }> = {
   project01: { mainMotif: 'garden', detailMotif: 'patio', wideMotif: 'turf' },
-  project02: { mainMotif: 'patio', detailMotif: 'walling', wideMotif: 'garden' },
-  project03: { mainMotif: 'driveway', detailMotif: 'walling', wideMotif: 'hard-landscaping' },
+  project02: { mainMotif: 'patio', detailMotif: 'walling', wideMotif: 'decking' },
+  project03: { mainMotif: 'driveway', detailMotif: 'driveway', wideMotif: 'hard-landscaping' },
   project04: { mainMotif: 'turf', detailMotif: 'artificial-grass', wideMotif: 'garden' },
-  project05: { mainMotif: 'walling', detailMotif: 'patio', wideMotif: 'garden' },
+  project05: { mainMotif: 'walling', detailMotif: 'patio', wideMotif: 'hard-landscaping' },
   project06: { mainMotif: 'hard-landscaping', detailMotif: 'decking', wideMotif: 'garden' },
 };
 
@@ -104,9 +83,6 @@ Object.entries(projectImageMap).forEach(([prefix, motifs]) => {
   builtImages[`${prefix}Main`] = photo(photos.main, motifs.mainMotif, '4 / 3', 'Main view of a landscaping project');
   builtImages[`${prefix}Detail`] = photo(photos.detail, motifs.detailMotif, '4 / 3', 'Detail view of a landscaping project');
   builtImages[`${prefix}Wide`] = photo(photos.wide, motifs.wideMotif, '4 / 3', 'Wide view of a landscaping project');
-  const comparison = projectComparisonPhotos[prefix];
-  builtImages[`${prefix}Before`] = photo(comparison.before, 'before', '16 / 10', 'Outdoor space before landscaping work');
-  builtImages[`${prefix}After`] = photo(comparison.after, 'after', '16 / 10', 'Outdoor space after landscaping work');
 });
 
 export const images: Record<string, ImageAsset> = builtImages;

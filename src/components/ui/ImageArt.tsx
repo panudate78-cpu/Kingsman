@@ -301,45 +301,6 @@ export function ImageArt({
         </g>
       )}
 
-      {motif === 'before' && (
-        <g stroke="#385747" fill="none" strokeLinecap="round">
-          {/* Simple bare plot outline — intentionally sparse */}
-          <g strokeOpacity="0.35" strokeWidth="1.2">
-            <path d="M100 432 C220 416 310 444 430 428 C540 414 620 438 700 426" />
-            <path d="M140 468 C250 456 340 478 470 464 C560 454 620 472 680 464" strokeOpacity="0.25" />
-            <path d="M170 504 C290 494 420 510 610 500" strokeOpacity="0.2" />
-          </g>
-          {/* Plain post boundary */}
-          <g strokeOpacity="0.32" strokeWidth="1.2">
-            <path d="M140 424 V352 M230 422 V352 M320 428 V352 M410 426 V352 M500 420 V352 M590 424 V352" />
-            <path d="M132 368 H600 M132 400 H600" />
-          </g>
-          {/* Single small twig */}
-          <path d="M395 428 C392 398 396 378 388 360 M393 396 L410 380" strokeOpacity="0.45" strokeWidth="1.4" />
-        </g>
-      )}
-
-      {motif === 'after' && (
-        <g stroke="#385747" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          {/* Lush transformed plot */}
-          <path d="M90 424 C200 360 600 360 710 424 L740 530 C560 560 240 560 60 530 Z" fill="#A7B8A4" fillOpacity="0.2" strokeOpacity="0.45" strokeWidth="1.4" />
-          <path d="M220 470 L360 412 H540 L640 470 L560 520 H280 Z" fill="#FAFAF7" fillOpacity="0.8" strokeOpacity="0.55" strokeWidth="1.4" />
-          <path d="M290 470 H580 M330 442 H560 M400 412 L380 520 M465 412 L465 520" strokeOpacity="0.28" strokeWidth="1" />
-          {/* Pergola structure */}
-          <g strokeOpacity="0.55" strokeWidth="1.5">
-            <path d="M355 412 V278 M535 412 V278 M340 278 H550 M362 266 H560 M355 278 L362 266 M535 278 L560 266" />
-          </g>
-          {/* Specimen tree & planting */}
-          <circle cx="656" cy="332" r="46" fill="#A7B8A4" fillOpacity="0.22" strokeOpacity="0.6" strokeWidth="1.5" />
-          <path d="M656 424 V366" strokeOpacity="0.7" strokeWidth="1.6" />
-          {[180, 230, 590].map((x, i) => (
-            <g key={i} transform={`translate(${x} 420)`} strokeOpacity="0.6" strokeWidth="1.3">
-              <circle cx="0" cy="-16" r="20" fill="#A7B8A4" fillOpacity="0.18" />
-              <path d="M0 0 V-10" />
-            </g>
-          ))}
-        </g>
-      )}
     </svg>
   );
 }

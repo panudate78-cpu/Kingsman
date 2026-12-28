@@ -1,28 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { X, ChevronLeft, ChevronRight, Camera, Columns2 } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ProjectItem } from '../../config/projects';
 import { services } from '../../config/services';
 import { SiteImage } from '../ui/SiteImage';
-import { BeforeAfter } from '../ui/BeforeAfter';
 
 interface ProjectLightboxProps {
   project: ProjectItem | null;
-  initialTab?: 'gallery' | 'compare';
   onClose: () => void;
 }
 
-export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: ProjectLightboxProps) {
+export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
   const [index, setIndex] = useState(0);
-  const [tab, setTab] = useState<'gallery' | 'compare'>(initialTab);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setIndex(0);
-    setTab(initialTab);
-  }, [project?.id, initialTab]);
+  }, [project?.id]);
 
   useEffect(() => {
     if (!project) return;
@@ -35,9 +31,9 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
-      } else if (tab === 'gallery' && e.key === 'ArrowRight') {
+      } else if (e.key === 'ArrowRight') {
         setIndex((i) => (i + 1) % project.imageKeys.length);
-      } else if (tab === 'gallery' && e.key === 'ArrowLeft') {
+      } else if (e.key === 'ArrowLeft') {
         setIndex((i) => (i - 1 + project.imageKeys.length) % project.imageKeys.length);
       }
     };
@@ -48,7 +44,7 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
       document.body.style.overflow = prevOverflow;
       previousFocus.current?.focus?.();
     };
-  }, [project, tab, onClose]);
+  }, [project, onClose]);
 
   if (!project || typeof document === 'undefined') return null;
 
@@ -88,92 +84,56 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
 
         {/* Scrollable body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          {/* Tabs */}
-          <div className="mb-5 inline-flex flex-wrap rounded-sm border border-line bg-ivory p-1" role="tablist" aria-label="Project view">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'gallery'}
-              onClick={() => setTab('gallery')}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-sm px-4 text-sm font-medium transition-colors cursor-pointer ${
-                tab === 'gallery' ? 'bg-white text-botanical shadow-sm' : 'text-[#4E554E] hover:text-ink'
-              }`}
-            >
-              <Camera className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-              Photos ({project.imageKeys.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'compare'}
-              onClick={() => setTab('compare')}
-              className={`inline-flex min-h-[40px] items-center gap-2 rounded-sm px-4 text-sm font-medium transition-colors cursor-pointer ${
-                tab === 'compare' ? 'bg-white text-botanical shadow-sm' : 'text-[#4E554E] hover:text-ink'
-              }`}
-            >
-              <Columns2 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-              Before & After
-            </button>
-          </div>
-
-          {tab === 'gallery' ? (
-            <div>
-              <div className="relative h-[36vh] min-h-[240px] w-full overflow-hidden rounded-sm border border-line bg-ivory sm:h-[48vh]">
-                <SiteImage
-                  imageKey={project.imageKeys[index]}
-                  fill
-                  rounded={false}
-                  className="!rounded-none"
-                />
-                {project.imageKeys.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setIndex((i) => (i - 1 + project.imageKeys.length) % project.imageKeys.length)
-                      }
-                      aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-paper/95 text-ink shadow-sm transition-colors hover:bg-white hover:text-botanical cursor-pointer"
-                    >
-                      <ChevronLeft className="h-5 w-5" strokeWidth={1.7} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setIndex((i) => (i + 1) % project.imageKeys.length)}
-                      aria-label="Next photo"
-                      className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-paper/95 text-ink shadow-sm transition-colors hover:bg-white hover:text-botanical cursor-pointer"
-                    >
-                      <ChevronRight className="h-5 w-5" strokeWidth={1.7} />
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {/* Thumbnails */}
-              <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-4" role="group" aria-label="Project photographs">
-                {project.imageKeys.map((key, i) => (
+          <div>
+            <div className="relative h-[36vh] min-h-[240px] w-full overflow-hidden rounded-sm border border-line bg-ivory sm:h-[48vh]">
+              <SiteImage
+                imageKey={project.imageKeys[index]}
+                fill
+                rounded={false}
+                className="!rounded-none"
+              />
+              {project.imageKeys.length > 1 && (
+                <>
                   <button
-                    key={key}
                     type="button"
-                    onClick={() => setIndex(i)}
-                    aria-label={`View photograph ${i + 1} of ${project.imageKeys.length}`}
-                    aria-pressed={i === index}
-                    className={`rounded-sm transition-all cursor-pointer ${
-                      i === index ? 'ring-2 ring-botanical ring-offset-2 ring-offset-[#FAFAF7]' : 'opacity-80 hover:opacity-100'
-                    }`}
+                    onClick={() =>
+                      setIndex((i) => (i - 1 + project.imageKeys.length) % project.imageKeys.length)
+                    }
+                    aria-label="Previous photo"
+                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-paper/95 text-ink shadow-sm transition-colors hover:bg-white hover:text-botanical cursor-pointer"
                   >
-                    <SiteImage imageKey={key} rounded={true} />
+                    <ChevronLeft className="h-5 w-5" strokeWidth={1.7} />
                   </button>
-                ))}
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setIndex((i) => (i + 1) % project.imageKeys.length)}
+                    aria-label="Next photo"
+                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-paper/95 text-ink shadow-sm transition-colors hover:bg-white hover:text-botanical cursor-pointer"
+                  >
+                    <ChevronRight className="h-5 w-5" strokeWidth={1.7} />
+                  </button>
+                </>
+              )}
             </div>
-          ) : (
-            <BeforeAfter
-              beforeKey={project.beforeKey}
-              afterKey={project.afterKey}
-              title={`${project.title} — Before & After`}
-            />
-          )}
+
+            {/* Thumbnails */}
+            <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-4" role="group" aria-label="Project photographs">
+              {project.imageKeys.map((key, i) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`View photograph ${i + 1} of ${project.imageKeys.length}`}
+                  aria-pressed={i === index}
+                  className={`rounded-sm transition-all cursor-pointer ${
+                    i === index ? 'ring-2 ring-botanical ring-offset-2 ring-offset-[#FAFAF7]' : 'opacity-80 hover:opacity-100'
+                  }`}
+                >
+                  <SiteImage imageKey={key} rounded={true} />
+                </button>
+              ))}
+            </div>
+          </div>
 
           {/* Project notes */}
           <div className="mt-7 grid gap-6 border-t border-line pt-6 md:grid-cols-[1.5fr_1fr]">
