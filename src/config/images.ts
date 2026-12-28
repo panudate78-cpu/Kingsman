@@ -111,9 +111,6 @@ Object.entries(projectImageMap).forEach(([prefix, motifs]) => {
 
 export const images: Record<string, ImageAsset> = builtImages;
 
-/** Required disclosure for the generated photography used in site previews. */
-export const photographyDisclosure = 'AI-generated preview photography — not verified as completed Kingsman Landscaping projects.';
-
 export function getImage(imageKey: string): ImageAsset {
   return images[imageKey] ?? images.heroMain;
 }

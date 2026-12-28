@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { X, ChevronLeft, ChevronRight, Camera, Columns2 } from 'lucide-react';
 import type { ProjectItem } from '../../config/projects';
 import { services } from '../../config/services';
-import { photographyDisclosure } from '../../config/images';
 import { SiteImage } from '../ui/SiteImage';
 import { BeforeAfter } from '../ui/BeforeAfter';
 
@@ -167,9 +166,6 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-[#5B625B]">
-                Use the thumbnails or keyboard arrow keys to switch photos · Escape to close.
-              </p>
             </div>
           ) : (
             <BeforeAfter
@@ -184,7 +180,6 @@ export function ProjectLightbox({ project, initialTab = 'gallery', onClose }: Pr
             <div>
               <h3 className="font-serif text-xl text-ink">About this project</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#4E554E]">{project.summary}</p>
-              <p className="mt-3 text-xs leading-relaxed text-[#5B625B]">{photographyDisclosure}</p>
             </div>
             <div className="rounded-sm border border-line bg-ivory/60 p-4 text-sm">
               {relatedServices.length > 0 && (

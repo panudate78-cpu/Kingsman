@@ -31,8 +31,6 @@ The colour palette is defined in `src/index.css` under `@theme`.
 
 The current photography is imported from `src/assets/photos/` and registered centrally in `src/config/images.ts`. Replace the imported files or update the relevant `src`, `webp`, `avif`, `srcSet` and `alt` values to change a photograph without redesigning the page.
 
-The project previews use AI-generated imagery and are labelled accordingly; they are not verified as completed Kingsman Landscaping projects. Replace those images with genuine project photographs and update the disclosure when supplying real work.
-
 Recommended image ratios are 4:3 for most photography, 4:5 for portrait images and 16:10 for before-and-after comparisons. Use descriptive alt text for the final photograph.
 
 ## Enquiries
